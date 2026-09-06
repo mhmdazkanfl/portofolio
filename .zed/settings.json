@@ -1,14 +1,27 @@
 {
-	"languages": {
-		"TypeScript": {
-			"formatter": "prettier"
-		},
-		"JavaScript": {
-			"formatter": "prettier"
-		},
-		"JSON": {
-			"formatter": "prettier"
-		}
-	},
-	"format_on_save": "on"
+    "format_on_save": "on",
+    "formatter": {
+        "external": {
+            "command": "pn",
+            "arguments": ["exec", "prettier", "--stdin-filepath", "{buffer_path}"]
+        }
+    },
+    "lsp": {
+        "tailwindcss-language-server": {
+            "settings": {
+                "includeLanguages": {
+                    "svelte": "html"
+                },
+                "experimental": {
+                    "classRegex": [
+                        "class=\"([^\"]*)\"",
+                        "class='([^']*)'",
+                        "class:\\s*([^\\s{]+)",
+                        "\\{\\s*class:\\s*\"([^\"]*)\"",
+                        "\\{\\s*class:\\s*'([^']*)'"
+                    ]
+                }
+            }
+        }
+    }
 }

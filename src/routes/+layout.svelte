@@ -1,19 +1,50 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
-	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { locales, localizeHref } from '$lib/paraglide/runtime';
-	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
+    import type { Pathname } from "$app/types";
+    import { resolve } from "$app/paths";
+    import { page } from "$app/state";
+    import { getLocale, locales, localizeHref } from "$lib/paraglide/runtime";
+    import "./layout.css";
+    import favicon from "$lib/assets/favicon.svg";
+    import { goto } from "$app/navigation";
 
-	let { children } = $props();
+    let { children } = $props();
+
+    let selected = $state(getLocale());
+
+    function handleChange() {
+        goto(resolve(localizeHref(page.url.pathname, { locale: selected }) as Pathname));
+    }
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
-{@render children()}
 
-<div style="display:none">
-	{#each locales as locale (locale)}
-		<a href={resolve(localizeHref(page.url.pathname, { locale }) as Pathname)}>{locale}</a>
-	{/each}
+<!-- <nav
+        class="fixed top-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full bg-white/35 px-4 py-2 shadow-md backdrop-blur"
+    > -->
+
+<div class="sticky top-0 z-50 flex items-center justify-center pt-3 pb-1">
+    <nav class="flex items-center justify-center gap-3 rounded-full border border-black/10 bg-white/35 backdrop-blur">
+        <a href={resolve("/")} class="my-1 ml-1 rounded-full bg-sky-200 px-2 py-1 text-sm">Profile</a>
+        <a href={resolve("/experience")} class="text-sm">Experience</a>
+        <a href={resolve("/project")} class="my-1 mr-1 px-2 py-1 text-sm">Project</a>
+    </nav>
+
+    <div class="absolute right-0 mr-2 rounded-full border border-black/10">
+        <label for="locale" style:display="none">Select Language</label>
+
+        <select
+            id="locale"
+            bind:value={selected}
+            onchange={handleChange}
+            class="rounded-full border-none bg-white/35 py-2 text-sm backdrop-blur"
+        >
+            {#each locales as locale (locale)}
+                <option value={locale} class="text-sm">{locale}</option>
+            {/each}
+        </select>
+    </div>
 </div>
+
+<main>
+    {@render children()}
+</main>
