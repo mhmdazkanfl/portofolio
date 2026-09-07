@@ -14,6 +14,10 @@
     function handleChange() {
         goto(resolve(localizeHref(page.url.pathname, { locale: selected }) as Pathname));
     }
+
+    function isActive(href: string) {
+        return page.url.pathname === href;
+    }
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
@@ -23,10 +27,19 @@
     > -->
 
 <div class="sticky top-0 z-50 flex items-center justify-center pt-3 pb-1">
-    <nav class="flex items-center justify-center gap-3 rounded-full border border-black/10 bg-white/35 backdrop-blur">
-        <a href={resolve("/")} class="my-1 ml-1 rounded-full bg-sky-200 px-2 py-1 text-sm">Profile</a>
-        <a href={resolve("/experience")} class="text-sm">Experience</a>
-        <a href={resolve("/project")} class="my-1 mr-1 px-2 py-1 text-sm">Project</a>
+    <nav class="flex items-center justify-center rounded-full border border-black/10 bg-white/35 backdrop-blur">
+        <a href={resolve("/")} class={`m-1 rounded-full px-2 py-1 text-sm ${isActive("/") && "bg-sky-500 text-white"}`}
+            >Profile</a
+        >
+        <a
+            href={resolve("/experience")}
+            class={`m-1 rounded-full px-2 py-1 text-sm ${isActive("/experience") && "bg-sky-500 text-white"}`}
+            >Experience</a
+        >
+        <a
+            href={resolve("/project")}
+            class={`m-1 rounded-full px-2 py-1 text-sm ${isActive("/project") && "bg-sky-500 text-white"}`}>Project</a
+        >
     </nav>
 
     <div class="absolute right-0 mr-2 rounded-full border border-black/10">
