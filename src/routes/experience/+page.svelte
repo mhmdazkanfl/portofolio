@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { m } from "$lib/paraglide/messages";
 </script>
 
-<p>Hello</p>
+<h1>{m.hello_world({ name: "Azka" })}</h1>

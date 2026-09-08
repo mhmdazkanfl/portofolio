@@ -22,7 +22,8 @@ export default defineConfig({
         paraglideVitePlugin({
             project: "./project.inlang",
             outdir: "./src/lib/paraglide",
-            emitTsDeclarations: true
+            emitTsDeclarations: true,
+            strategy: ["localStorage", "cookie", "preferredLanguage", "url", "baseLocale"]
         })
     ],
     test: {

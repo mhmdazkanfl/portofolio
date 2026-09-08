@@ -7,7 +7,8 @@ const config = {
     plugins: ["prettier-plugin-svelte", "prettier-plugin-tailwindcss"],
     overrides: [{ files: "*.svelte", options: { parser: "svelte" } }],
     tailwindStylesheet: "./src/routes/layout.css",
-    tabWidth: 4
+    tabWidth: 4,
+    singleAttributePerLine: true
 };
 
 export default config;
