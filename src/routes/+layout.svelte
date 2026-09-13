@@ -9,7 +9,8 @@
     const navItems = [
         { href: "/", label: "Profile" },
         { href: "/experience", label: "Experience" },
-        { href: "/project", label: "Project" }
+        { href: "/project", label: "Project" },
+        { href: "/system-design", label: "System Design" }
     ] as const;
 
     let { children } = $props();

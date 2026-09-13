@@ -49,6 +49,7 @@
         "wrangler": "^4.128.0"
     },
     "dependencies": {
+        "bits-ui": "^2.19.2",
         "cn": "^0.2.6"
     }
 }
