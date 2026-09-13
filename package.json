@@ -47,5 +47,8 @@
         "vitest": "^4.1.11",
         "vitest-browser-svelte": "^3.0.0",
         "wrangler": "^4.128.0"
+    },
+    "dependencies": {
+        "cn": "^0.2.6"
     }
 }
