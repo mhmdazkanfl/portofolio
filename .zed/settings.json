@@ -1,10 +1,6 @@
 // Project settings for Zed. These override your user settings in this project only.
 // Docs: https://zed.dev/docs/configuring-zed#settings-files
 {
-  // The project indents with tabs.
-  "hard_tabs": true,
-  "tab_size": 4,
-
   "languages": {
     "Svelte": {
       // Needs the Svelte extension: https://github.com/zed-extensions/svelte
