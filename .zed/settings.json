@@ -14,7 +14,8 @@
       "formatter": "prettier",
       "prettier": {
         "allowed": true,
-        "plugins": ["prettier-plugin-svelte"]
+        // Fallback only: Zed uses the plugins listed in .prettierrc.json when it has any.
+        "plugins": ["prettier-plugin-svelte", "prettier-plugin-tailwindcss"]
       },
       "format_on_save": "on",
       // Apply ESLint auto-fixes on save, before Prettier formats.
@@ -43,6 +44,13 @@
       "code_actions_on_format": { "source.fixAll.eslint": true },
       "inlay_hints": { "enabled": true },
       "semantic_tokens": "combined"
+    },
+    // Tailwind's CSS server understands @import "tailwindcss", @theme, @apply, etc.
+    // and keeps all normal CSS features, so it replaces the default CSS server.
+    "CSS": {
+      "language_servers": ["tailwindcss-intellisense-css", "!vscode-css-language-server", "!oxlint", "!oxfmt", "..."],
+      "formatter": "prettier",
+      "format_on_save": "on"
     }
   },
 
@@ -65,11 +73,15 @@
                 "compilerWarnings": {}
               },
               "css": {
-                // Comma-separated files/globs whose CSS custom properties should autocomplete,
-                // e.g. "src/app.css". Empty until the project has a global stylesheet.
-                "globals": ""
+                // Comma-separated files/globs whose CSS custom properties should autocomplete.
+                "globals": "src/routes/layout.css"
               }
             }
+          },
+          // CSS checks for plain <style> blocks: don't flag Tailwind at-rules
+          // (@apply, @reference, @theme, ...) as unknown.
+          "css": {
+            "lint": { "unknownAtRules": "ignore" }
           },
           // TypeScript options inside .svelte files (auto-imports, quick fixes).
           "typescript": {
