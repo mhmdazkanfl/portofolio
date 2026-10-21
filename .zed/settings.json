@@ -14,6 +14,8 @@
         "plugins": ["prettier-plugin-svelte"]
       },
       "format_on_save": "on",
+      // Apply ESLint auto-fixes on save, before Prettier formats.
+      "code_actions_on_format": { "source.fixAll.eslint": true },
       "inlay_hints": { "enabled": true },
       // Language server highlighting on top of tree-sitter. Not "full": the Svelte server only
       // sends tokens for script parts, so markup and CSS would lose highlighting.
@@ -25,6 +27,8 @@
       "language_servers": ["!typescript-language-server", "vtsls", "..."],
       "formatter": "prettier",
       "format_on_save": "on",
+      // Apply ESLint auto-fixes on save, before Prettier formats.
+      "code_actions_on_format": { "source.fixAll.eslint": true },
       "inlay_hints": { "enabled": true },
       "semantic_tokens": "combined"
     },
@@ -32,6 +36,8 @@
       "language_servers": ["!typescript-language-server", "vtsls", "..."],
       "formatter": "prettier",
       "format_on_save": "on",
+      // Apply ESLint auto-fixes on save, before Prettier formats.
+      "code_actions_on_format": { "source.fixAll.eslint": true },
       "inlay_hints": { "enabled": true },
       "semantic_tokens": "combined"
     }
@@ -65,13 +71,13 @@
           // TypeScript options inside .svelte files (auto-imports, quick fixes).
           "typescript": {
             "preferences": {
-              "quoteStyle": "single",
+              "quoteStyle": "double",
               "preferTypeOnlyAutoImports": true
             }
           },
           "javascript": {
             "preferences": {
-              "quoteStyle": "single"
+              "quoteStyle": "double"
             }
           }
         }
@@ -88,7 +94,7 @@
         },
         "typescript": {
           "preferences": {
-            "quoteStyle": "single",
+            "quoteStyle": "double",
             "preferTypeOnlyAutoImports": true
           },
           "format": {
@@ -97,7 +103,7 @@
         },
         "javascript": {
           "preferences": {
-            "quoteStyle": "single"
+            "quoteStyle": "double"
           },
           "format": {
             "semicolons": "insert"

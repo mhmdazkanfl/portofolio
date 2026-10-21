@@ -5,6 +5,12 @@
       "command": "bunx",
       "args": ["-y", "@sveltejs/mcp"],
       "env": {}
+    },
+    "eslint": {
+      "type": "stdio",
+      "command": "bunx",
+      "args": ["@eslint/mcp@latest"],
+      "env": {}
     }
   }
 }

@@ -16,8 +16,14 @@
     "reveal": "always"
   },
   {
-    "label": "prettier: check",
+    "label": "lint (prettier + eslint)",
     "command": "bun run lint",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "eslint: fix all",
+    "command": "bunx eslint . --fix",
     "cwd": "$ZED_WORKTREE_ROOT",
     "reveal": "always"
   },
