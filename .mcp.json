@@ -11,6 +11,10 @@
       "command": "bunx",
       "args": ["@eslint/mcp@latest"],
       "env": {}
+    },
+    "bun": {
+      "type": "http",
+      "url": "https://bun.com/docs/mcp"
     }
   }
 }
