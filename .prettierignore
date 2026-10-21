@@ -1,0 +1,14 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# Agent skills (installed by the skills CLI and tracked by hash in skills-lock.json)
+/.agents/
+/.claude/
+skills-lock.json

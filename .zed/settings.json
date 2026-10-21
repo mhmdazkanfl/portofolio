@@ -9,9 +9,13 @@
 		"Svelte": {
 			// Needs the Svelte extension: https://github.com/zed-extensions/svelte
 			"language_servers": ["svelte-language-server", "..."],
-			// Format with the Svelte language server (Prettier + prettier-plugin-svelte bundled in it),
-			// so no Prettier install is needed in the project.
-			"formatter": "language_server",
+			// Format with the project's Prettier (node_modules) and .prettierrc.json,
+			// so the editor matches `bun run format`.
+			"formatter": "prettier",
+			"prettier": {
+				"allowed": true,
+				"plugins": ["prettier-plugin-svelte"]
+			},
 			"format_on_save": "on",
 			"inlay_hints": { "enabled": true },
 			// Language server highlighting on top of tree-sitter. Not "full": the Svelte server only
@@ -22,14 +26,14 @@
 		// so typescript-language-server would lose Svelte awareness in .ts files.
 		"TypeScript": {
 			"language_servers": ["!typescript-language-server", "vtsls", "..."],
-			"formatter": "language_server",
+			"formatter": "prettier",
 			"format_on_save": "on",
 			"inlay_hints": { "enabled": true },
 			"semantic_tokens": "combined"
 		},
 		"JavaScript": {
 			"language_servers": ["!typescript-language-server", "vtsls", "..."],
-			"formatter": "language_server",
+			"formatter": "prettier",
 			"format_on_save": "on",
 			"inlay_hints": { "enabled": true },
 			"semantic_tokens": "combined"
@@ -60,14 +64,6 @@
 								"globals": ""
 							}
 						}
-					},
-					// Prettier options used when formatting .svelte files. They are ignored if the project
-					// ever adds a .prettierrc, which then takes over. Matches the `sv create` defaults.
-					"prettier": {
-						"useTabs": true,
-						"singleQuote": true,
-						"trailingComma": "none",
-						"printWidth": 100
 					},
 					// TypeScript options inside .svelte files (auto-imports, quick fixes).
 					"typescript": {

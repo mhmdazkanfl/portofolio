@@ -14,5 +14,17 @@
 		"cwd": "$ZED_WORKTREE_ROOT",
 		"use_new_terminal": true,
 		"reveal": "always"
+	},
+	{
+		"label": "prettier: check",
+		"command": "bun run lint",
+		"cwd": "$ZED_WORKTREE_ROOT",
+		"reveal": "always"
+	},
+	{
+		"label": "prettier: format all",
+		"command": "bun run format",
+		"cwd": "$ZED_WORKTREE_ROOT",
+		"reveal": "always"
 	}
 ]
