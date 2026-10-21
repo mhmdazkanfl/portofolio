@@ -2,10 +2,13 @@
 // Docs: https://zed.dev/docs/configuring-zed#settings-files
 {
   "show_wrap_guides": true,
+  // Turn off the Oxc extension (oxlint/oxfmt): this project uses ESLint and Prettier.
+  // This covers JSON, CSS, Markdown, YAML, etc.; languages with their own list below repeat it.
+  "language_servers": ["!oxlint", "!oxfmt", "..."],
   "languages": {
     "Svelte": {
       // Needs the Svelte extension: https://github.com/zed-extensions/svelte
-      "language_servers": ["svelte-language-server", "..."],
+      "language_servers": ["svelte-language-server", "!oxlint", "!oxfmt", "..."],
       // Format with the project's Prettier (node_modules) and .prettierrc.json,
       // so the editor matches `bun run format`.
       "formatter": "prettier",
@@ -24,7 +27,7 @@
     // Use only vtsls for TS/JS. The Svelte extension adds its TypeScript plugin to vtsls only,
     // so typescript-language-server would lose Svelte awareness in .ts files.
     "TypeScript": {
-      "language_servers": ["!typescript-language-server", "vtsls", "..."],
+      "language_servers": ["!typescript-language-server", "!oxlint", "!oxfmt", "vtsls", "..."],
       "formatter": "prettier",
       "format_on_save": "on",
       // Apply ESLint auto-fixes on save, before Prettier formats.
@@ -33,7 +36,7 @@
       "semantic_tokens": "combined"
     },
     "JavaScript": {
-      "language_servers": ["!typescript-language-server", "vtsls", "..."],
+      "language_servers": ["!typescript-language-server", "!oxlint", "!oxfmt", "vtsls", "..."],
       "formatter": "prettier",
       "format_on_save": "on",
       // Apply ESLint auto-fixes on save, before Prettier formats.
