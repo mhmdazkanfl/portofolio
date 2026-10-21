@@ -1,112 +1,112 @@
 // Project settings for Zed. These override your user settings in this project only.
 // Docs: https://zed.dev/docs/configuring-zed#settings-files
 {
-	// The project indents with tabs.
-	"hard_tabs": true,
-	"tab_size": 4,
+  // The project indents with tabs.
+  "hard_tabs": true,
+  "tab_size": 4,
 
-	"languages": {
-		"Svelte": {
-			// Needs the Svelte extension: https://github.com/zed-extensions/svelte
-			"language_servers": ["svelte-language-server", "..."],
-			// Format with the project's Prettier (node_modules) and .prettierrc.json,
-			// so the editor matches `bun run format`.
-			"formatter": "prettier",
-			"prettier": {
-				"allowed": true,
-				"plugins": ["prettier-plugin-svelte"]
-			},
-			"format_on_save": "on",
-			"inlay_hints": { "enabled": true },
-			// Language server highlighting on top of tree-sitter. Not "full": the Svelte server only
-			// sends tokens for script parts, so markup and CSS would lose highlighting.
-			"semantic_tokens": "combined"
-		},
-		// Use only vtsls for TS/JS. The Svelte extension adds its TypeScript plugin to vtsls only,
-		// so typescript-language-server would lose Svelte awareness in .ts files.
-		"TypeScript": {
-			"language_servers": ["!typescript-language-server", "vtsls", "..."],
-			"formatter": "prettier",
-			"format_on_save": "on",
-			"inlay_hints": { "enabled": true },
-			"semantic_tokens": "combined"
-		},
-		"JavaScript": {
-			"language_servers": ["!typescript-language-server", "vtsls", "..."],
-			"formatter": "prettier",
-			"format_on_save": "on",
-			"inlay_hints": { "enabled": true },
-			"semantic_tokens": "combined"
-		}
-	},
+  "languages": {
+    "Svelte": {
+      // Needs the Svelte extension: https://github.com/zed-extensions/svelte
+      "language_servers": ["svelte-language-server", "..."],
+      // Format with the project's Prettier (node_modules) and .prettierrc.json,
+      // so the editor matches `bun run format`.
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true,
+        "plugins": ["prettier-plugin-svelte"]
+      },
+      "format_on_save": "on",
+      "inlay_hints": { "enabled": true },
+      // Language server highlighting on top of tree-sitter. Not "full": the Svelte server only
+      // sends tokens for script parts, so markup and CSS would lose highlighting.
+      "semantic_tokens": "combined"
+    },
+    // Use only vtsls for TS/JS. The Svelte extension adds its TypeScript plugin to vtsls only,
+    // so typescript-language-server would lose Svelte awareness in .ts files.
+    "TypeScript": {
+      "language_servers": ["!typescript-language-server", "vtsls", "..."],
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "inlay_hints": { "enabled": true },
+      "semantic_tokens": "combined"
+    },
+    "JavaScript": {
+      "language_servers": ["!typescript-language-server", "vtsls", "..."],
+      "formatter": "prettier",
+      "format_on_save": "on",
+      "inlay_hints": { "enabled": true },
+      "semantic_tokens": "combined"
+    }
+  },
 
-	"lsp": {
-		// Language server for .svelte files.
-		// Settings reference: https://github.com/sveltejs/language-tools/tree/master/packages/language-server#settings
-		// These are startup options: after changing them, run "editor: restart language server".
-		// Zed merges them with the Svelte extension's defaults (which turn on all inlay hint types).
-		"svelte-language-server": {
-			"initialization_options": {
-				"configuration": {
-					"svelte": {
-						"plugin": {
-							"svelte": {
-								// New <script> tags default to TypeScript.
-								"defaultScriptLanguage": "ts",
-								// Runes mode is forced in vite.config.ts, so the runes/legacy label isn't useful.
-								"runesLegacyModeCodeLens": { "enable": false },
-								// Compiler warning codes to ignore or turn into errors, e.g. { "css_unused_selector": "ignore" }.
-								"compilerWarnings": {}
-							},
-							"css": {
-								// Comma-separated files/globs whose CSS custom properties should autocomplete,
-								// e.g. "src/app.css". Empty until the project has a global stylesheet.
-								"globals": ""
-							}
-						}
-					},
-					// TypeScript options inside .svelte files (auto-imports, quick fixes).
-					"typescript": {
-						"preferences": {
-							"quoteStyle": "single",
-							"preferTypeOnlyAutoImports": true
-						}
-					},
-					"javascript": {
-						"preferences": {
-							"quoteStyle": "single"
-						}
-					}
-				}
-			}
-		},
+  "lsp": {
+    // Language server for .svelte files.
+    // Settings reference: https://github.com/sveltejs/language-tools/tree/master/packages/language-server#settings
+    // These are startup options: after changing them, run "editor: restart language server".
+    // Zed merges them with the Svelte extension's defaults (which turn on all inlay hint types).
+    "svelte-language-server": {
+      "initialization_options": {
+        "configuration": {
+          "svelte": {
+            "plugin": {
+              "svelte": {
+                // New <script> tags default to TypeScript.
+                "defaultScriptLanguage": "ts",
+                // Runes mode is forced in vite.config.ts, so the runes/legacy label isn't useful.
+                "runesLegacyModeCodeLens": { "enable": false },
+                // Compiler warning codes to ignore or turn into errors, e.g. { "css_unused_selector": "ignore" }.
+                "compilerWarnings": {}
+              },
+              "css": {
+                // Comma-separated files/globs whose CSS custom properties should autocomplete,
+                // e.g. "src/app.css". Empty until the project has a global stylesheet.
+                "globals": ""
+              }
+            }
+          },
+          // TypeScript options inside .svelte files (auto-imports, quick fixes).
+          "typescript": {
+            "preferences": {
+              "quoteStyle": "single",
+              "preferTypeOnlyAutoImports": true
+            }
+          },
+          "javascript": {
+            "preferences": {
+              "quoteStyle": "single"
+            }
+          }
+        }
+      }
+    },
 
-		// Language server for .ts/.js files (and .svelte.ts modules). The Svelte extension adds
-		// typescript-svelte-plugin to it, so imports of .svelte components get real types.
-		"vtsls": {
-			"settings": {
-				"vtsls": {
-					// Use the project's TypeScript (node_modules/typescript) instead of the bundled one.
-					"autoUseWorkspaceTsdk": true
-				},
-				"typescript": {
-					"preferences": {
-						"quoteStyle": "single",
-						"preferTypeOnlyAutoImports": true
-					},
-					"format": {
-						"semicolons": "insert"
-					}
-				},
-				"javascript": {
-					"preferences": {
-						"quoteStyle": "single"
-					},
-					"format": {
-						"semicolons": "insert"
-					}
-				}
-			}
-		}
-	}
+    // Language server for .ts/.js files (and .svelte.ts modules). The Svelte extension adds
+    // typescript-svelte-plugin to it, so imports of .svelte components get real types.
+    "vtsls": {
+      "settings": {
+        "vtsls": {
+          // Use the project's TypeScript (node_modules/typescript) instead of the bundled one.
+          "autoUseWorkspaceTsdk": true
+        },
+        "typescript": {
+          "preferences": {
+            "quoteStyle": "single",
+            "preferTypeOnlyAutoImports": true
+          },
+          "format": {
+            "semicolons": "insert"
+          }
+        },
+        "javascript": {
+          "preferences": {
+            "quoteStyle": "single"
+          },
+          "format": {
+            "semicolons": "insert"
+          }
+        }
+      }
+    }
+  }
 }
