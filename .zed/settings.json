@@ -1,6 +1,7 @@
 // Project settings for Zed. These override your user settings in this project only.
 // Docs: https://zed.dev/docs/configuring-zed#settings-files
 {
+  "show_wrap_guides": true,
   "languages": {
     "Svelte": {
       // Needs the Svelte extension: https://github.com/zed-extensions/svelte
@@ -104,5 +105,6 @@
         }
       }
     }
-  }
+  },
+  "wrap_guides": [120]
 }
