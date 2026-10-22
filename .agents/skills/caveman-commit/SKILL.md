@@ -1,11 +1,33 @@
 ---
 name: caveman-commit
 description: >
-  Write a Conventional Commits message compressed to intent only. Use for
-  "write a commit", "commit message", /commit or /caveman-commit.
+  Commit changes as one-logical-change patches with Conventional Commits
+  messages compressed to intent only. Use for committing, "commit message",
+  /commit or /caveman-commit.
 ---
 
 Write commit messages terse and exact. Conventional Commits format. No fluff. Why over what.
+
+Two branches:
+- **Message only** ("write a commit message"): write it by the Rules below and output it as a code block ready to paste.
+- **Commit** ("commit this", /commit): follow Committing, which writes each message by the same Rules.
+
+## Committing
+
+A good commit is one **patch**: it does one logical thing, leaves the project building and passing its checks, and has a message that explains why it was made.
+
+- Each logical change is its own patch. A bug fix and a performance improvement are two patches; an API change and a new consumer of that API are two patches.
+- A single logical change touching many files is still one patch.
+- The test: a reviewer can understand, verify, and justify the patch on its own merits. A message body that grows long is the signal to split.
+
+Steps, in order:
+
+1. **Understand the change.** Read `git status`, `git diff`, and `git diff --staged`, and open every untracked file. This step is done when you can state what each changed file does and why it changed; a file you cannot explain gets read further before moving on.
+2. **Split into patches.** Group the changes by logical change and order the groups so each builds on the ones before it. When one file holds hunks from different patches, stage the hunks separately by applying a partial diff with `git apply --cached`.
+3. **Commit each patch**, in order:
+   1. Stage only that patch's changes, set the rest aside with `git stash push --keep-index --include-untracked`, and confirm the staged state passes the project's check, lint, build, and test scripts.
+   2. Write the message by the Rules below from your understanding of the patch.
+   3. Commit with that message exactly as written, then `git stash pop` to bring back the remaining patches.
 
 ## Rules
 
@@ -70,4 +92,4 @@ Always include body for: breaking changes, security fixes, data migrations, anyt
 
 ## Boundaries
 
-Only generates the commit message. Does not run `git commit`, does not stage files, does not amend. Output the message as a code block ready to paste. "stop caveman-commit" or "normal mode": revert to verbose commit style.
+Never amends or rewrites existing commits. "stop caveman-commit" or "normal mode": revert to verbose commit style.

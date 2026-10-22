@@ -6,7 +6,7 @@ Terse Conventional Commits. Why over what.
 
 Generates commit messages in Conventional Commits format. Subject ≤50 chars, hard cap 72. Imperative mood. Body only when the *why* is non-obvious or there are breaking changes. No AI attribution anywhere (no `Co-Authored-By: Claude`, no "Generated with" lines, no `Assisted-by` trailers, even when a tool adds them by default), no "this commit does X", no emoji unless the project uses them. Body always required for breaking changes, security fixes, data migrations, and reverts — future debuggers need the context.
 
-Outputs only the message. Does not stage, commit, or amend.
+Two modes: write a message to paste, or commit the working tree. When committing, it reads the full diff first, splits it into one-logical-change patches, checks each patch builds and passes before committing it, and never amends.
 
 ## How to invoke
 
@@ -14,7 +14,7 @@ Outputs only the message. Does not stage, commit, or amend.
 /caveman-commit
 ```
 
-Also triggers on phrases like "write a commit", "commit message", "generate commit".
+Also triggers on phrases like "commit this", "write a commit", "commit message", "generate commit".
 
 ## Example output
 
