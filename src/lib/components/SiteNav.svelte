@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { page } from "$app/state";
+  import { navigating, page } from "$app/state";
   import { NAV_ITEMS } from "#lib/constant.ts";
   import { navIndex } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
@@ -13,7 +13,8 @@
 
   let { variant, onnavigate, ...rest }: Props = $props();
 
-  const activeIndex = $derived(navIndex(page.url.pathname));
+  // Follow the link as soon as it's clicked, not once the page transition ends.
+  const activeIndex = $derived(navIndex((navigating.to ?? page).url.pathname));
 </script>
 
 <nav aria-label="Main" {...rest}>
