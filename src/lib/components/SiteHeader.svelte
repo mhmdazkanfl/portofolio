@@ -2,8 +2,18 @@
   import SiteBrand from "./SiteBrand.svelte";
   import SiteNav from "./SiteNav.svelte";
   import ThemeToggle from "./ThemeToggle.svelte";
+  import { cubicOut } from "svelte/easing";
+  import { prefersReducedMotion } from "svelte/motion";
+  import { slide } from "svelte/transition";
 
   let menuOpen = $state(false);
+
+  // Svelte transitions run in JS, so they can't read the CSS tokens: 400ms matches
+  // `duration-wk-settle`, and cubicOut is close to `ease-wk-calm`.
+  const menuSlide = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
+
+  const bar =
+    "col-start-1 row-start-1 h-0.5 w-wk-4 rounded-wk-pill bg-current transition-[translate,rotate,opacity] duration-wk-settle ease-wk-calm motion-reduce:transition-none";
 
   function closeMenu() {
     menuOpen = false;
@@ -28,37 +38,25 @@
 
     <button
       type="button"
-      class="flex size-12 items-center justify-center rounded-wk-md text-wk-ink wk-focus-ring transition-colors duration-wk-quick ease-wk-calm hover:bg-wk-surface-soft motion-reduce:transition-none md:hidden"
+      class="group flex size-12 items-center justify-center rounded-wk-md text-wk-ink wk-focus-ring transition-colors duration-wk-quick ease-wk-calm hover:bg-wk-surface-soft motion-reduce:transition-none md:hidden"
       aria-expanded={menuOpen}
       aria-controls="mobile-menu"
       aria-label={menuOpen ? "Close menu" : "Open menu"}
       onclick={() => (menuOpen = !menuOpen)}
     >
-      <svg
-        class="size-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        {#if menuOpen}
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        {:else}
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M4 19h16" />
-        {/if}
-      </svg>
+      <!-- Three bars stacked in one grid cell. Open, the outer two slide to the centre and turn into an X; the middle fades. -->
+      <span class="grid size-6 place-items-center" aria-hidden="true">
+        <span class={[bar, "-translate-y-wk-2 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-45"]}></span>
+        <span class={[bar, "group-aria-expanded:opacity-0"]}></span>
+        <span class={[bar, "translate-y-wk-2 group-aria-expanded:translate-y-0 group-aria-expanded:-rotate-45"]}></span>
+      </span>
     </button>
   </div>
 
   {#if menuOpen}
     <div
       id="mobile-menu"
+      transition:slide={menuSlide}
       class="absolute inset-x-wk-4 top-full mt-wk-2 flex flex-col gap-wk-3 rounded-wk-lg bg-wk-surface p-wk-3 shadow-wk-float md:hidden"
     >
       <SiteNav variant="stack" onnavigate={closeMenu} />
