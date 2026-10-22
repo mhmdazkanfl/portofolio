@@ -1,0 +1,181 @@
+/*
+ * Weniko design system foundations as Tailwind brand tokens.
+ * Source: Weniko design system export (tokens/tokens.json, 20 Oct 2026).
+ *
+ * Every token lives under a `wk` key, so it adds utilities (bg-wk-surface,
+ * p-wk-4, rounded-wk-md…) and leaves every default Tailwind class untouched.
+ * Themes switch with `data-theme="light" | "dark"` on any ancestor.
+ * Lengths are relative (rem, 16px base; ch, %) so they scale with the
+ * reader's font size.
+ */
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("../assets/fonts/Quicksand-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme static {
+  /* Raw palette: brand graphics and illustration only. */
+  --color-wk-deep-sky: #12324a;
+  --color-wk-calm-blue: #235b84;
+  --color-wk-open-blue: #2f73a3;
+  --color-wk-horizon: #7fb6dc;
+  --color-wk-haze: #c6e1f2;
+  --color-wk-mist-wash: #e3f0f9;
+  --color-wk-cloud: #faf8f4;
+  --color-wk-slate-mist: #566f82;
+  --color-wk-dawn: #e9a460;
+  --color-wk-night: #0c1a27;
+
+  /* Semantic colours (light theme). Build UI from these. */
+  --color-wk-surface: var(--color-wk-cloud);
+  --color-wk-surface-soft: var(--color-wk-mist-wash);
+  --color-wk-surface-panel: var(--color-wk-haze);
+  --color-wk-ink: var(--color-wk-deep-sky);
+  --color-wk-ink-muted: var(--color-wk-slate-mist);
+  --color-wk-link: var(--color-wk-calm-blue);
+  --color-wk-link-hover: var(--color-wk-open-blue);
+  --color-wk-action: var(--color-wk-calm-blue);
+  --color-wk-action-hover: var(--color-wk-open-blue);
+  --color-wk-on-action: #ffffff;
+  --color-wk-line: var(--color-wk-haze);
+  --color-wk-line-strong: var(--color-wk-slate-mist);
+  --color-wk-focus: var(--color-wk-calm-blue);
+  --color-wk-wind: var(--color-wk-horizon);
+  --color-wk-accent-dot: var(--color-wk-dawn);
+  --color-wk-scrim: rgba(12, 26, 39, 0.4);
+  --color-wk-success: var(--color-wk-calm-blue);
+  --color-wk-danger: #a3402b;
+  --color-wk-danger-soft: #f6e4dd;
+
+  /* Fonts */
+  --font-wk-heading: "Quicksand", system-ui, sans-serif;
+  --font-wk-body: "Source Serif 4", Georgia, serif;
+
+  /* Spacing: p-wk-4, gap-wk-5, mt-wk-8… */
+  --spacing-wk-1: 0.25rem;
+  --spacing-wk-2: 0.5rem;
+  --spacing-wk-3: 0.75rem;
+  --spacing-wk-4: 1rem;
+  --spacing-wk-5: 1.5rem;
+  --spacing-wk-6: 2rem;
+  --spacing-wk-7: 3rem;
+  --spacing-wk-8: 4rem;
+  --spacing-wk-9: 6rem;
+
+  /* Radius */
+  --radius-wk-sm: 0.375rem;
+  --radius-wk-md: 0.75rem;
+  --radius-wk-lg: 1.5rem;
+  --radius-wk-avatar: 22%;
+  --radius-wk-pill: 9999rem;
+
+  /* Layout widths: max-w-wk-page, max-w-wk-measure */
+  --container-wk-page: 70rem;
+  --container-wk-measure: 68ch;
+
+  /* The one shadow: menus, popovers, dialogs. */
+  --shadow-wk-float: 0 0.0625rem 0.125rem rgba(18, 50, 74, 0.06), 0 0.5rem 1.5rem rgba(18, 50, 74, 0.08);
+
+  /* Motion */
+  --ease-wk-calm: cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --color-wk-surface: var(--color-wk-night);
+  --color-wk-surface-soft: #10263a;
+  --color-wk-surface-panel: var(--color-wk-deep-sky);
+  --color-wk-ink: var(--color-wk-cloud);
+  --color-wk-ink-muted: #9db8cc;
+  --color-wk-link: var(--color-wk-horizon);
+  --color-wk-link-hover: var(--color-wk-haze);
+  --color-wk-action: var(--color-wk-horizon);
+  --color-wk-action-hover: var(--color-wk-haze);
+  --color-wk-on-action: var(--color-wk-night);
+  --color-wk-line: #1e3d55;
+  --color-wk-line-strong: #6e8aa0;
+  --color-wk-focus: var(--color-wk-horizon);
+  --color-wk-wind: var(--color-wk-horizon);
+  --color-wk-scrim: rgba(0, 0, 0, 0.6);
+  --color-wk-success: var(--color-wk-horizon);
+  --color-wk-danger: #f2a48f;
+  --color-wk-danger-soft: #3a1c16;
+  --shadow-wk-float: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3), 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+}
+
+/* Type styles: one class sets family, size, weight and line height. */
+@utility wk-display {
+  font: normal 600 3.4375rem/1.2 var(--font-wk-heading);
+  letter-spacing: -0.01em;
+}
+@utility wk-h1 {
+  font: normal 600 2.75rem/1.2 var(--font-wk-heading);
+}
+@utility wk-h2 {
+  font: normal 600 2.1875rem/1.2 var(--font-wk-heading);
+}
+@utility wk-h3 {
+  font: normal 600 1.75rem/1.2 var(--font-wk-heading);
+}
+@utility wk-h4 {
+  font: normal 600 1.375rem/1.2 var(--font-wk-heading);
+}
+@utility wk-lead {
+  font: normal 400 1.375rem/1.6 var(--font-wk-body);
+}
+@utility wk-body {
+  font: normal 400 1.125rem/1.65 var(--font-wk-body);
+}
+@utility wk-body-italic {
+  font: italic 400 1.125rem/1.65 var(--font-wk-body);
+}
+@utility wk-small {
+  font: normal 400 0.9375rem/1.6 var(--font-wk-body);
+}
+@utility wk-label {
+  font: normal 600 1.125rem/1.2 var(--font-wk-heading);
+}
+@utility wk-eyebrow {
+  font: normal 600 0.8125rem/1.2 var(--font-wk-heading);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Motion durations */
+@utility duration-wk-quick {
+  --tw-duration: 200ms;
+  transition-duration: 200ms;
+}
+@utility duration-wk-settle {
+  --tw-duration: 400ms;
+  transition-duration: 400ms;
+}
+@utility duration-wk-breath {
+  --tw-duration: 2400ms;
+  transition-duration: 2400ms;
+}
+
+/* Focus: solid 2px-equivalent focus ring with matching offset. */
+@utility wk-focus-ring {
+  &:focus-visible {
+    outline: 0.125rem solid var(--color-wk-focus);
+    outline-offset: 0.125rem;
+  }
+}
