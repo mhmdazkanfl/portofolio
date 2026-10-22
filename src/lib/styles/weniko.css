@@ -108,6 +108,12 @@
 
   /* Motion */
   --ease-wk-calm: cubic-bezier(0.33, 0, 0.2, 1);
+
+  /* Theme change: one slow ease for every colour, started in layers. */
+  --wk-theme-shift: 1100ms;
+  --wk-theme-shift-lines: 250ms;
+  --wk-theme-shift-art: 350ms;
+  --wk-theme-shift-words: 500ms;
 }
 
 /* Native controls and scrollbars follow the theme. */
@@ -174,6 +180,23 @@
   font: normal 600 0.8125rem/1.2 var(--font-wk-heading);
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+/*
+ * Theme change ("breath"). While `data-theme-shift` is on <html>, every colour eases
+ * in place, in layers: grounds first, then lines, then icons and art, then words,
+ * like a room as the light changes. The theme switch keeps its own motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme-shift] *:not([data-theme-switch], [data-theme-switch] *) {
+    transition-property:
+      background-color, border-color, outline-color, box-shadow, fill, stroke, color, text-decoration-color !important;
+    transition-duration: var(--wk-theme-shift) !important;
+    transition-delay:
+      0ms, var(--wk-theme-shift-lines), var(--wk-theme-shift-lines), var(--wk-theme-shift-lines),
+      var(--wk-theme-shift-art), var(--wk-theme-shift-art), var(--wk-theme-shift-words), var(--wk-theme-shift-words) !important;
+    transition-timing-function: var(--ease-wk-calm) !important;
+  }
 }
 
 /* Motion durations */
