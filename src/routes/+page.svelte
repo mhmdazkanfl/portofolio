@@ -1,4 +1,4 @@
-<main class="mx-auto max-w-wk-page px-wk-5 py-wk-9">
+<section>
   <p class="wk-eyebrow text-wk-ink-muted">Weniko</p>
   <h1 class="mt-wk-3 wk-display">A quiet kind of free.</h1>
   <p class="mt-wk-5 max-w-wk-measure text-wk-ink-muted wk-lead">I build quiet interfaces and write about slow work.</p>
@@ -8,4 +8,4 @@
   >
     Read the docs
   </a>
-</main>
+</section>
