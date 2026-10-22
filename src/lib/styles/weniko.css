@@ -114,6 +114,22 @@
   --wk-theme-shift-lines: 250ms;
   --wk-theme-shift-art: 350ms;
   --wk-theme-shift-words: 500ms;
+
+  /* Page change: each line of content glides out quickly, then the next page's lines settle in. */
+  --wk-page-shift-out: 200ms;
+  --wk-page-shift-out-stagger: 30ms;
+  --wk-page-shift-in: 400ms;
+  --wk-page-shift-in-stagger: 60ms;
+  --wk-page-shift-distance: var(--spacing-wk-6);
+
+  /* Loading: once the old page has left, how long the space stays empty before the wind line shows. */
+  --wk-loading-delay: 200ms;
+
+  /* The wind line: the symbol's one rounded stroke. Loading, a gust travels along it in one slow breath. */
+  --wk-wind-stroke: 0.1875rem;
+  --wk-breath: 2400ms;
+  /* How long each line under the loading wind line stays: two breaths. */
+  --wk-loading-line: 4800ms;
 }
 
 /* Native controls and scrollbars follow the theme. */
