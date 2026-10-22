@@ -8,8 +8,6 @@
 
   let menuOpen = $state(false);
 
-  // Svelte transitions run in JS, so they can't read the CSS tokens: 400ms matches
-  // `duration-wk-settle`, and cubicOut is close to `ease-wk-calm`.
   const menuSlide = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
 
   const bar =
@@ -26,7 +24,6 @@
   }}
 />
 
-<!-- Mobile and tablet top bar. Mobile folds the links into a menu. -->
 <header class="sticky top-0 z-10 border-b border-wk-line bg-wk-surface lg:hidden">
   <div class="mx-auto flex max-w-wk-page items-center justify-between gap-wk-4 px-wk-5 py-wk-3 md:px-wk-6">
     <SiteBrand onclick={closeMenu} />
@@ -44,7 +41,6 @@
       aria-label={menuOpen ? "Close menu" : "Open menu"}
       onclick={() => (menuOpen = !menuOpen)}
     >
-      <!-- Three bars stacked in one grid cell. Open, the outer two slide to the centre and turn into an X; the middle fades. -->
       <span class="grid size-6 place-items-center" aria-hidden="true">
         <span class={[bar, "-translate-y-wk-2 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-45"]}></span>
         <span class={[bar, "group-aria-expanded:opacity-0"]}></span>

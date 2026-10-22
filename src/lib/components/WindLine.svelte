@@ -15,7 +15,6 @@
   const loading = $derived(variant === "loading");
 </script>
 
-<!-- The symbol's wind line, its exact geometry from the logo, lifting toward the dawn. Set the width with a class. -->
 <svg
   viewBox="-34 -26 64 44"
   role={loading ? "status" : "separator"}
@@ -41,7 +40,6 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* A gust, a third of the line, travels along it in one slow breath. */
   @media (prefers-reduced-motion: no-preference) {
     .breathing {
       stroke-dasharray: 30 70;

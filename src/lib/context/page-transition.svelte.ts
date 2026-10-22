@@ -14,20 +14,14 @@ type Motion = {
   distance: string;
 };
 
-/** A nav-to-nav move: where it starts, where it goes, and how it looks. */
 type Move = { label: string; direction: 1 | -1; reverse: boolean; motion: Motion };
 
-/**
- * The page's lines: the children of its first element that holds more than one,
- * so a page wrapped in a single `<section>` still moves line by line.
- */
 function linesOf(container: Element): Element[] {
   let el = container;
   while (el.children.length === 1) el = el.firstElementChild!;
   return [...el.children];
 }
 
-/** Motion values from the `--wk-page-shift*` tokens. Under reduced motion, nothing moves. */
 function readMotion(): Motion {
   const styles = getComputedStyle(document.documentElement);
   const read = (name: string) => styles.getPropertyValue(name).trim();
@@ -50,7 +44,6 @@ function readMotion(): Motion {
   };
 }
 
-/** A translate that sits `side` (-1 or 1) distances away along the axis. */
 function offset({ axis, distance }: Motion, side: number) {
   const d = `calc(${side} * ${distance})`;
   return axis === "y" ? `0 ${d}` : `${d} 0`;
@@ -73,7 +66,6 @@ export class PageTransition {
 
   #getContainer: () => Element | undefined;
   #running: Animation[] = [];
-  /** The current move and its exit, which settles true once the old page has fully left. */
   #move: { id: number; plan: Move; exit: Promise<boolean> } | null = null;
   #nextId = 0;
   #loadingTimer: ReturnType<typeof setTimeout> | undefined;
@@ -92,13 +84,10 @@ export class PageTransition {
       const id = ++this.#nextId;
       const exit = Promise.all(this.#running.map((animation) => animation.finished)).then(
         () => true,
-        // Cancelled: a newer click took over, or the navigation failed.
         () => false
       );
       this.#move = { id, plan, exit };
 
-      // Once the old page has left, wait a moment before showing the loading line,
-      // so quick loads never flash it.
       void exit.then((left) => {
         if (!left || this.#move?.id !== id) return;
         this.#loadingTimer = setTimeout(() => {
@@ -106,7 +95,6 @@ export class PageTransition {
         }, plan.motion.loadingDelay);
       });
 
-      // If the navigation fails, put the old page back.
       navigation.complete.catch(() => {
         if (this.#move?.id !== id) return;
         this.#stopLoading();
@@ -135,9 +123,7 @@ export class PageTransition {
     if (from < 0 || !label || from === to || !this.#getContainer()) return null;
 
     const motion = readMotion();
-    // 1 when heading further down the nav: content leaves towards -1 and arrives from 1.
     const direction = to > from ? 1 : -1;
-    // Scrolling up, the bottom line leads, so lines go in reverse order.
     const reverse = motion.axis === "y" && direction < 0;
     return { label, direction, reverse, motion };
   }
@@ -147,14 +133,8 @@ export class PageTransition {
     this.loading = null;
   }
 
-  /**
-   * Stop whatever is moving and, given a plan, send the shown lines out. Lines still
-   * fully shown leave one after another; lines already on their way keep going at
-   * once, taking only the time their remaining fade needs.
-   */
   #leave(plan: Move | null) {
     const container = this.#getContainer();
-    // Read where each line is before stopping the old animations, so the exit picks up from there.
     const current = (container ? linesOf(container) : []).map((line) => {
       const { opacity, translate } = getComputedStyle(line);
       return { line, state: { opacity: Number(opacity), translate } };

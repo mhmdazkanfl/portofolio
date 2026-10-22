@@ -20,7 +20,6 @@
   let content: HTMLElement | undefined;
   const transition = setPageTransition(new PageTransition(() => content));
 
-  // 400ms matches `duration-wk-settle`; cubicOut is close to `ease-wk-calm`.
   const loadingFade = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
 
   $effect(() => {
@@ -35,7 +34,6 @@
 <div class="min-h-dvh bg-wk-surface text-wk-ink lg:grid lg:grid-cols-[16rem_1fr]">
   <SiteHeader />
 
-  <!-- Desktop: sticky sidebar. -->
   <aside class="sticky top-0 hidden h-dvh flex-col gap-wk-7 border-r border-wk-line px-wk-5 py-wk-8 lg:flex">
     <SiteBrand />
     <SiteNav variant="stack" />
@@ -43,7 +41,6 @@
   </aside>
 
   <main class="mx-auto grid w-full max-w-wk-page content-start px-wk-5 py-wk-7 md:px-wk-6 lg:px-wk-8 lg:py-wk-9">
-    <!-- The page and its loading line share one grid cell, so the line sits where the page will appear. -->
     <div bind:this={content} class="col-start-1 row-start-1 min-w-0">
       {@render children()}
     </div>

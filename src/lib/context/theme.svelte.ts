@@ -4,11 +4,6 @@ import { createContext } from "svelte";
 
 export type ThemeName = "light" | "dark";
 
-/**
- * The theme already on <html>. The inline script in `src/app.html` sets it before
- * first paint: from the device setting on a first visit (and saves it), from the
- * saved theme after that.
- */
 function initial(): ThemeName {
   if (!browser) return "light";
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";

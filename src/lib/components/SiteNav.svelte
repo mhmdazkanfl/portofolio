@@ -13,7 +13,6 @@
 
   let { variant, onnavigate, ...rest }: Props = $props();
 
-  // Follow the link as soon as it's clicked, not once the page transition ends.
   const activeIndex = $derived(navIndex((navigating.to ?? page).url.pathname));
 </script>
 
