@@ -25,9 +25,10 @@ Steps, in order:
 1. **Understand the change.** Read `git status`, `git diff`, and `git diff --staged`, and open every untracked file. This step is done when you can state what each changed file does and why it changed; a file you cannot explain gets read further before moving on.
 2. **Split into patches.** Group the changes by logical change and order the groups so each builds on the ones before it. When one file holds hunks from different patches, stage the hunks separately by applying a partial diff with `git apply --cached`.
 3. **Commit each patch**, in order:
-   1. Stage only that patch's changes, set the rest aside with `git stash push --keep-index --include-untracked`, and confirm the staged state passes the project's check, lint, build, and test scripts.
-   2. Write the message by the Rules below from your understanding of the patch.
-   3. Commit with that message exactly as written, then run **restore** to bring back the remaining patches.
+   1. Stage only that patch's changes and set the rest aside with `git stash push --keep-index --include-untracked`.
+   2. Confirm the staged state passes the project's check, lint, build, and test scripts. On failure, run **restore** without committing, fix the problem, and start the patch again.
+   3. Write the message by the Rules below from your understanding of the patch.
+   4. Commit with that message exactly as written, chained to **restore** with `&&`, so restore runs only after a successful commit. With nothing staged, `stash@{0}` is the user's own stash.
 
 **Restore** puts the stash back over the working tree exactly, for the whole repo, from any directory:
 
