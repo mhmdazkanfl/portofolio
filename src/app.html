@@ -1,9 +1,26 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
+    <script>
+      // Apply the theme before first paint. A first visit takes the device setting and
+      // saves it; every later visit uses the saved theme. Matches src/lib/theme.svelte.ts.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          try {
+            localStorage.setItem("theme", theme);
+          } catch (e) {}
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover" class="bg-wk-surface text-wk-ink antialiased wk-body">

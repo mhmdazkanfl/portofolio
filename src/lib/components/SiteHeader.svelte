@@ -1,6 +1,7 @@
 <script lang="ts">
   import SiteBrand from "./SiteBrand.svelte";
   import SiteNav from "./SiteNav.svelte";
+  import ThemeToggle from "./ThemeToggle.svelte";
 
   let menuOpen = $state(false);
 
@@ -20,7 +21,10 @@
   <div class="mx-auto flex max-w-wk-page items-center justify-between gap-wk-4 px-wk-5 py-wk-3 md:px-wk-6">
     <SiteBrand onclick={closeMenu} />
 
-    <SiteNav variant="pills" class="hidden md:block" />
+    <div class="hidden items-center gap-wk-2 md:flex">
+      <SiteNav variant="pills" />
+      <ThemeToggle compact />
+    </div>
 
     <button
       type="button"
@@ -53,11 +57,13 @@
   </div>
 
   {#if menuOpen}
-    <SiteNav
-      variant="stack"
+    <div
       id="mobile-menu"
-      class="absolute inset-x-wk-4 top-full mt-wk-2 rounded-wk-lg bg-wk-surface p-wk-3 shadow-wk-float md:hidden"
-      onnavigate={closeMenu}
-    />
+      class="absolute inset-x-wk-4 top-full mt-wk-2 flex flex-col gap-wk-3 rounded-wk-lg bg-wk-surface p-wk-3 shadow-wk-float md:hidden"
+    >
+      <SiteNav variant="stack" onnavigate={closeMenu} />
+      <hr class="border-wk-line" />
+      <ThemeToggle class="w-full" />
+    </div>
   {/if}
 </header>

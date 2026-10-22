@@ -94,11 +94,29 @@
   /* The one shadow: menus, popovers, dialogs. */
   --shadow-wk-float: 0 0.0625rem 0.125rem rgba(18, 50, 74, 0.06), 0 0.5rem 1.5rem rgba(18, 50, 74, 0.08);
 
+  /* Theme switch only: its landscape illustration. The sun is a deliberate
+     exception to "one dawn per view". */
+  --color-wk-switch-sun: #f5c451;
+  --color-wk-switch-leaf: #4d9a5b;
+  --color-wk-switch-leaf-deep: #2f6f47;
+  --color-wk-switch-leaf-light: #9cc66b;
+  --color-wk-switch-trunk: #8a5d3f;
+
+  /* Depth for the theme switch only: a recessed sky track and a raised knob. */
+  --inset-shadow-wk-well: inset 0 0.125rem 0.3125rem rgba(12, 26, 39, 0.4);
+  --shadow-wk-raised: 0 0.0625rem 0.125rem rgba(12, 26, 39, 0.3), 0 0.1875rem 0.5rem rgba(12, 26, 39, 0.25);
+
   /* Motion */
   --ease-wk-calm: cubic-bezier(0.33, 0, 0.2, 1);
 }
 
+/* Native controls and scrollbars follow the theme. */
+:root {
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-wk-surface: var(--color-wk-night);
   --color-wk-surface-soft: #10263a;
   --color-wk-surface-panel: var(--color-wk-deep-sky);
@@ -170,6 +188,11 @@
 @utility duration-wk-breath {
   --tw-duration: 2400ms;
   transition-duration: 2400ms;
+}
+/* Theme switch only: the knob's sun-to-moon eclipse. */
+@utility duration-wk-morph {
+  --tw-duration: 700ms;
+  transition-duration: 700ms;
 }
 
 /* Focus: solid 2px-equivalent focus ring with matching offset. */
