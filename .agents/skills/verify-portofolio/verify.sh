@@ -51,7 +51,7 @@ cmd_launch() {
   # Ready means the home page renders the site, not just that the port answers.
   local i
   for i in $(seq 1 60); do
-    if curl -fsS "${URL}/" 2>/dev/null | grep -q "$BRAND"; then
+    if grep -q "$BRAND" <<<"$(curl -fsS "${URL}/" 2>/dev/null)"; then
       echo "ready: ${URL}"
       echo "session: ${SESSION}"
       echo "evidence: ${EVIDENCE_ROOT}/${run_id}"
@@ -83,7 +83,7 @@ cmd_doctor() {
     ok=0
   fi
 
-  if curl -fsS "${URL}/" 2>/dev/null | grep -q "$BRAND"; then echo "ok   ${URL}/ renders the site"; else
+  if grep -q "$BRAND" <<<"$(curl -fsS "${URL}/" 2>/dev/null)"; then echo "ok   ${URL}/ renders the site"; else
     echo "FAIL ${URL}/ does not render the site"
     ok=0
   fi
