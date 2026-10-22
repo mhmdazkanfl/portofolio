@@ -1,4 +1,4 @@
 @import "tailwindcss";
-@import "../lib/styles/weniko.css";
+@import "./lib/styles/weniko.css";
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";

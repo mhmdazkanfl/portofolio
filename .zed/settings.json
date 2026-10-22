@@ -74,7 +74,7 @@
               },
               "css": {
                 // Comma-separated files/globs whose CSS custom properties should autocomplete.
-                "globals": "src/routes/layout.css"
+                "globals": "src/app.css"
               }
             }
           },
