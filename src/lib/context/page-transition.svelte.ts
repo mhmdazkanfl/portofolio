@@ -1,6 +1,6 @@
 import { beforeNavigate, onNavigate } from "$app/navigation";
 import { NAV_ITEMS, PILLS_QUERY } from "#lib/constant.ts";
-import { navIndex } from "#lib/utils.ts";
+import { navIndex, tokenMs } from "#lib/utils.ts";
 import { createContext } from "svelte";
 
 type Motion = {
@@ -25,10 +25,7 @@ function linesOf(container: Element): Element[] {
 function readMotion(): Motion {
   const styles = getComputedStyle(document.documentElement);
   const read = (name: string) => styles.getPropertyValue(name).trim();
-  const ms = (name: string) => {
-    const value = read(name);
-    return value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
-  };
+  const ms = (name: string) => tokenMs(name, styles);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const moving = (name: string) => (still ? 0 : ms(name));
 

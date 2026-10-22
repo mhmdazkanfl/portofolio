@@ -1,9 +1,8 @@
 <script lang="ts">
   import WindLine from "./WindLine.svelte";
   import { LOADING_LINES } from "#lib/constant.ts";
-  import { cubicOut } from "svelte/easing";
-  import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
+  import { settle } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLDivElement> & {
@@ -15,8 +14,6 @@
 
   let index = $state(Math.floor(Math.random() * LOADING_LINES.length));
   const line = $derived(LOADING_LINES[index]);
-
-  const lineFade = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
 
   $effect(() => {
     const every = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wk-loading-line"));
@@ -30,7 +27,7 @@
 
   <div class="grid max-w-wk-measure">
     {#key line}
-      <p transition:fade={lineFade} class="col-start-1 row-start-1 text-wk-ink-muted wk-body-italic">{line}</p>
+      <p transition:fade={settle()} class="col-start-1 row-start-1 text-wk-ink-muted wk-body-italic">{line}</p>
     {/key}
   </div>
 </div>

@@ -8,9 +8,8 @@
   import PageLoading from "#lib/components/PageLoading.svelte";
   import { PageTransition, setPageTransition } from "#lib/context/page-transition.svelte.ts";
   import { Theme, setTheme } from "#lib/context/theme.svelte.ts";
-  import { cubicOut } from "svelte/easing";
-  import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
+  import { settle } from "#lib/utils.ts";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
@@ -19,8 +18,6 @@
 
   let content: HTMLElement | undefined;
   const transition = setPageTransition(new PageTransition(() => content));
-
-  const loadingFade = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
 
   $effect(() => {
     document.documentElement.dataset.theme = theme.current;
@@ -46,7 +43,7 @@
     </div>
 
     {#if transition.loading}
-      <div transition:fade={loadingFade} class="col-start-1 row-start-1 self-start">
+      <div transition:fade={settle()} class="col-start-1 row-start-1 self-start">
         <PageLoading label="Loading {transition.loading}" />
       </div>
     {/if}

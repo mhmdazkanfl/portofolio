@@ -2,13 +2,10 @@
   import SiteBrand from "./SiteBrand.svelte";
   import SiteNav from "./SiteNav.svelte";
   import ThemeToggle from "./ThemeToggle.svelte";
-  import { cubicOut } from "svelte/easing";
-  import { prefersReducedMotion } from "svelte/motion";
   import { slide } from "svelte/transition";
+  import { settle } from "#lib/utils.ts";
 
   let menuOpen = $state(false);
-
-  const menuSlide = $derived({ duration: prefersReducedMotion.current ? 0 : 400, easing: cubicOut });
 
   const bar =
     "col-start-1 row-start-1 h-0.5 w-wk-4 rounded-wk-pill bg-current transition-[translate,rotate,opacity] duration-wk-settle ease-wk-calm motion-reduce:transition-none";
@@ -52,7 +49,7 @@
   {#if menuOpen}
     <div
       id="mobile-menu"
-      transition:slide={menuSlide}
+      transition:slide={settle()}
       class="absolute inset-x-wk-4 top-full mt-wk-2 flex flex-col gap-wk-3 rounded-wk-lg bg-wk-surface p-wk-3 shadow-wk-float md:hidden"
     >
       <SiteNav variant="stack" onnavigate={closeMenu} />

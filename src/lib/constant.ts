@@ -22,5 +22,3 @@ export const LOADING_LINES = [
 export const PILLS_QUERY = "(width >= 48rem) and (width < 64rem)";
 
 export const THEME_STORAGE_KEY = "theme";
-
-export const THEME_SHIFT_MS = 1800;

@@ -1,5 +1,6 @@
 import { browser } from "$app/env";
-import { THEME_SHIFT_MS, THEME_STORAGE_KEY } from "#lib/constant.ts";
+import { THEME_STORAGE_KEY } from "#lib/constant.ts";
+import { tokenMs } from "#lib/utils.ts";
 import { createContext } from "svelte";
 
 export type ThemeName = "light" | "dark";
@@ -32,7 +33,8 @@ export class Theme {
     const root = document.documentElement;
     root.dataset.themeShift = "";
     clearTimeout(this.#shiftTimer);
-    this.#shiftTimer = setTimeout(() => delete root.dataset.themeShift, THEME_SHIFT_MS);
+    const shift = tokenMs("--wk-theme-shift-words") + tokenMs("--wk-theme-shift");
+    this.#shiftTimer = setTimeout(() => delete root.dataset.themeShift, shift);
   }
 }
 
