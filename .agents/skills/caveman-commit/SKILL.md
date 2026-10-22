@@ -30,11 +30,11 @@ Steps, in order:
    3. Commit with that message exactly as written, then bring back the remaining patches by copying the stash over the working tree. A copy, unlike `git stash pop`, never conflicts when a file was committed in stages:
       ```bash
       git checkout stash@{0} -- .
-      git rev-parse -q --verify 'stash@{0}^3' >/dev/null && git checkout 'stash@{0}^3' -- .
+      [ -n "$(git ls-tree 'stash@{0}^3' 2>/dev/null)" ] && git checkout 'stash@{0}^3' -- .
       git reset -q
       git stash drop
       ```
-      The second line restores untracked files; `^3` exists only when the stash holds some.
+      The second line restores untracked files. `--include-untracked` can create `^3` as an empty tree, so the guard checks it holds files.
 
 ## Rules
 
