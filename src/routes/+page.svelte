@@ -1,11 +1,20 @@
-<section>
-  <p class="wk-eyebrow text-wk-ink-muted">Weniko</p>
-  <h1 class="mt-wk-3 wk-display">A quiet kind of free.</h1>
-  <p class="mt-wk-5 max-w-wk-measure text-wk-ink-muted wk-lead">I build quiet interfaces and write about slow work.</p>
+<script lang="ts">
+  import { resolve } from "$app/paths";
+</script>
+
+<h1 class="wk-h1">About me</h1>
+<p class="mt-wk-5 max-w-wk-measure text-wk-ink-muted wk-body">
+  Hello, I'm <span class="text-wk-ink">Muhammad Azka Naufal</span>. I'm a
+  <span class="text-wk-ink">software engineer</span> and a recent
+  <span class="text-wk-ink">cum laude graduate</span> of the
   <a
-    href="https://svelte.dev/docs/kit"
-    class="mt-wk-7 inline-flex min-h-12 items-center rounded-wk-md bg-wk-action px-wk-5 text-wk-on-action wk-focus-ring wk-transition-colors wk-label hover:bg-wk-action-hover"
-  >
-    Read the docs
-  </a>
-</section>
+    href={resolve("/education")}
+    class="rounded-wk-sm text-wk-link underline underline-offset-4 wk-focus-ring wk-transition-colors hover:text-wk-link-hover"
+    >University of Lampung</a
+  >. I build apps for
+  <span class="text-wk-ink">Android, the web, Windows, and Linux</span>, and on the web I work on both the frontend and
+  the backend. I care a lot about <span class="text-wk-ink">performance</span>. Outside of work, I like
+  <span class="text-wk-ink">reverse engineering</span>, tinkering with <span class="text-wk-ink">electronics</span>, and
+  <span class="text-wk-ink">reading</span>. I pick up new tools quickly and I'm always looking to learn more.
+</p>
+<p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body-italic">Design is the part I'm still working on.</p>
