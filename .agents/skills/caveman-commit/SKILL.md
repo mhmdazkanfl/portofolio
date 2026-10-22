@@ -27,14 +27,19 @@ Steps, in order:
 3. **Commit each patch**, in order:
    1. Stage only that patch's changes, set the rest aside with `git stash push --keep-index --include-untracked`, and confirm the staged state passes the project's check, lint, build, and test scripts.
    2. Write the message by the Rules below from your understanding of the patch.
-   3. Commit with that message exactly as written, then bring back the remaining patches by copying the stash over the working tree. A copy, unlike `git stash pop`, never conflicts when a file was committed in stages:
-      ```bash
-      git checkout stash@{0} -- .
-      [ -n "$(git ls-tree 'stash@{0}^3' 2>/dev/null)" ] && git checkout 'stash@{0}^3' -- .
-      git reset -q
-      git stash drop
-      ```
-      The second line restores untracked files. `--include-untracked` can create `^3` as an empty tree, so the guard checks it holds files.
+   3. Commit with that message exactly as written, then run **restore** to bring back the remaining patches.
+
+**Restore** puts the stash back over the working tree exactly, for the whole repo, from any directory:
+
+```bash
+git read-tree --reset -u 'stash@{0}' &&
+{ [ -z "$(git ls-tree --full-tree 'stash@{0}^3' 2>/dev/null)" ] || git checkout 'stash@{0}^3' -- ':/'; } &&
+git reset -q &&
+git stash drop -q
+```
+
+- `read-tree --reset -u` brings back tracked files, deletions and renames included. `git stash pop` merges instead, and conflicts when a file was committed in stages.
+- `^3` holds the untracked files. `--include-untracked` can leave it empty, hence the guard; `--full-tree` and `:/` keep it whole-repo from a subdirectory.
 
 ## Rules
 
