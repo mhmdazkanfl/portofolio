@@ -27,7 +27,14 @@ Steps, in order:
 3. **Commit each patch**, in order:
    1. Stage only that patch's changes, set the rest aside with `git stash push --keep-index --include-untracked`, and confirm the staged state passes the project's check, lint, build, and test scripts.
    2. Write the message by the Rules below from your understanding of the patch.
-   3. Commit with that message exactly as written, then `git stash pop` to bring back the remaining patches.
+   3. Commit with that message exactly as written, then bring back the remaining patches by copying the stash over the working tree. A copy, unlike `git stash pop`, never conflicts when a file was committed in stages:
+      ```bash
+      git checkout stash@{0} -- .
+      git rev-parse -q --verify 'stash@{0}^3' >/dev/null && git checkout 'stash@{0}^3' -- .
+      git reset -q
+      git stash drop
+      ```
+      The second line restores untracked files; `^3` exists only when the stash holds some.
 
 ## Rules
 
