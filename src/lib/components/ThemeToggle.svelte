@@ -29,7 +29,7 @@
   aria-label="Theme: {labels[theme.current]}. Switch to {labels[next].toLowerCase()}."
   onclick={() => theme.toggle()}
   class={[
-    "flex min-h-12 items-center gap-wk-3 rounded-wk-md text-wk-ink-muted wk-focus-ring transition-colors duration-wk-quick ease-wk-calm hover:bg-wk-surface-soft hover:text-wk-ink motion-reduce:transition-none",
+    "flex min-h-12 items-center gap-wk-3 rounded-wk-md text-wk-ink-muted wk-focus-ring wk-transition-colors hover:bg-wk-surface-soft hover:text-wk-ink",
     compact ? "px-wk-1" : "px-wk-4",
     className
   ]}

@@ -1,7 +1,8 @@
 import { beforeNavigate, onNavigate } from "$app/navigation";
-import { NAV_ITEMS, PILLS_QUERY } from "#lib/constant.ts";
+import { NAV_ITEMS } from "#lib/constant.ts";
 import { navIndex, tokenMs } from "#lib/utils.ts";
 import { createContext } from "svelte";
+import { prefersReducedMotion } from "svelte/motion";
 
 type Motion = {
   axis: "x" | "y";
@@ -26,11 +27,11 @@ function readMotion(): Motion {
   const styles = getComputedStyle(document.documentElement);
   const read = (name: string) => styles.getPropertyValue(name).trim();
   const ms = (name: string) => tokenMs(name, styles);
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = prefersReducedMotion.current;
   const moving = (name: string) => (still ? 0 : ms(name));
 
   return {
-    axis: matchMedia(PILLS_QUERY).matches ? "x" : "y",
+    axis: read("--wk-page-shift-axis") === "x" ? "x" : "y",
     outDuration: moving("--wk-page-shift-out"),
     outStagger: moving("--wk-page-shift-out-stagger"),
     inDuration: moving("--wk-page-shift-in"),

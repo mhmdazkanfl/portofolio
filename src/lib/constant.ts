@@ -18,7 +18,4 @@ export const LOADING_LINES = [
   "Sunsets glow red because the light crosses more air to reach you."
 ] as const;
 
-/** Tablet (Tailwind `md` up to `lg`), where the nav is a row of pills, so pages move sideways. */
-export const PILLS_QUERY = "(width >= 48rem) and (width < 64rem)";
-
 export const THEME_STORAGE_KEY = "theme";

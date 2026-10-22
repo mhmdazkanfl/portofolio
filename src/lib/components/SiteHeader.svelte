@@ -32,7 +32,7 @@
 
     <button
       type="button"
-      class="group flex size-12 items-center justify-center rounded-wk-md text-wk-ink wk-focus-ring transition-colors duration-wk-quick ease-wk-calm hover:bg-wk-surface-soft motion-reduce:transition-none md:hidden"
+      class="group flex size-12 items-center justify-center rounded-wk-md text-wk-ink wk-focus-ring wk-transition-colors hover:bg-wk-surface-soft md:hidden"
       aria-expanded={menuOpen}
       aria-controls="mobile-menu"
       aria-label={menuOpen ? "Close menu" : "Open menu"}

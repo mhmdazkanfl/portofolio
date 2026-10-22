@@ -2,7 +2,7 @@
   import WindLine from "./WindLine.svelte";
   import { LOADING_LINES } from "#lib/constant.ts";
   import { fade } from "svelte/transition";
-  import { settle } from "#lib/utils.ts";
+  import { settle, tokenMs } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLDivElement> & {
@@ -16,8 +16,7 @@
   const line = $derived(LOADING_LINES[index]);
 
   $effect(() => {
-    const every = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wk-loading-line"));
-    const timer = setInterval(() => (index = (index + 1) % LOADING_LINES.length), every);
+    const timer = setInterval(() => (index = (index + 1) % LOADING_LINES.length), tokenMs("--wk-loading-line"));
     return () => clearInterval(timer);
   });
 </script>

@@ -86,7 +86,9 @@
   --shadow-wk-raised: 0 0.0625rem 0.125rem rgba(12, 26, 39, 0.3), 0 0.1875rem 0.5rem rgba(12, 26, 39, 0.25);
 
   --ease-wk-calm: cubic-bezier(0.33, 0, 0.2, 1);
+  --wk-quick: 200ms;
   --wk-settle: 400ms;
+  --wk-morph: 700ms;
 
   --wk-theme-shift: 1100ms;
   --wk-theme-shift-lines: 250ms;
@@ -108,6 +110,15 @@
 
 :root {
   color-scheme: light;
+  --wk-page-shift-axis: y;
+
+  /* Tablet shows the nav as a row of pills, so pages move sideways. */
+  @variant md {
+    --wk-page-shift-axis: x;
+  }
+  @variant lg {
+    --wk-page-shift-axis: y;
+  }
 }
 
 [data-theme="dark"] {
@@ -183,20 +194,24 @@
 }
 
 @utility duration-wk-quick {
-  --tw-duration: 200ms;
-  transition-duration: 200ms;
+  --tw-duration: var(--wk-quick);
+  transition-duration: var(--wk-quick);
 }
 @utility duration-wk-settle {
   --tw-duration: var(--wk-settle);
   transition-duration: var(--wk-settle);
 }
 @utility duration-wk-breath {
-  --tw-duration: 2400ms;
-  transition-duration: 2400ms;
+  --tw-duration: var(--wk-breath);
+  transition-duration: var(--wk-breath);
 }
 @utility duration-wk-morph {
-  --tw-duration: 700ms;
-  transition-duration: 700ms;
+  --tw-duration: var(--wk-morph);
+  transition-duration: var(--wk-morph);
+}
+
+@utility wk-transition-colors {
+  @apply transition-colors duration-wk-quick ease-wk-calm motion-reduce:transition-none;
 }
 
 @utility wk-focus-ring {

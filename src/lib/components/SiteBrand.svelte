@@ -6,7 +6,7 @@
 
 <a
   href={resolve("/")}
-  class="group flex items-center gap-wk-2 rounded-wk-sm text-wk-ink wk-focus-ring transition-colors duration-wk-quick ease-wk-calm wk-h4 hover:text-wk-link-hover motion-reduce:transition-none"
+  class="group flex items-center gap-wk-2 rounded-wk-sm text-wk-ink wk-focus-ring wk-transition-colors wk-h4 hover:text-wk-link-hover"
   {onclick}
 >
   mhmdazkanfl

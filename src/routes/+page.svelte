@@ -4,7 +4,7 @@
   <p class="mt-wk-5 max-w-wk-measure text-wk-ink-muted wk-lead">I build quiet interfaces and write about slow work.</p>
   <a
     href="https://svelte.dev/docs/kit"
-    class="mt-wk-7 inline-flex min-h-12 items-center rounded-wk-md bg-wk-action px-wk-5 text-wk-on-action wk-focus-ring transition-colors duration-wk-quick ease-wk-calm wk-label hover:bg-wk-action-hover"
+    class="mt-wk-7 inline-flex min-h-12 items-center rounded-wk-md bg-wk-action px-wk-5 text-wk-on-action wk-focus-ring wk-transition-colors wk-label hover:bg-wk-action-hover"
   >
     Read the docs
   </a>

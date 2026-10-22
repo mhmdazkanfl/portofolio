@@ -20,16 +20,16 @@ Style each element by walking this order and stopping at the first step that exp
 
 A UI change is done when every class and rule sits at the earliest step that can express it: no default class where a `wk` utility covers the same property, and no custom CSS a utility could replace.
 
-| Need       | Use                                                                                                                                          |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colour     | Semantic tokens: `bg-wk-surface`, `text-wk-ink`, `border-wk-line`…                                                                           |
-| Text style | One type class: `wk-display`, `wk-h1`–`wk-h4`, `wk-lead`, `wk-body`, `wk-body-italic`, `wk-small`, `wk-label`, `wk-eyebrow`                  |
-| Spacing    | `p-wk-4`, `gap-wk-5`, `mt-wk-8` (scale `wk-1` 0.25rem to `wk-9` 6rem)                                                                        |
-| Corners    | `rounded-wk-sm` inputs and chips, `rounded-wk-md` buttons and cards, `rounded-wk-lg` panels and image frames, `rounded-wk-pill` pills        |
-| Widths     | `max-w-wk-page` for page content, `max-w-wk-measure` for reading columns                                                                     |
-| Elevation  | `shadow-wk-float` for menus, popovers, dialogs only; cards stay flat on `bg-wk-surface-soft`                                                 |
-| Transition | `duration-wk-quick` for colour and border, `duration-wk-settle` for movement, always with `ease-wk-calm` and `motion-reduce:transition-none` |
-| Focus      | `wk-focus-ring` on every interactive element                                                                                                 |
+| Need       | Use                                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colour     | Semantic tokens: `bg-wk-surface`, `text-wk-ink`, `border-wk-line`…                                                                                                                                      |
+| Text style | One type class: `wk-display`, `wk-h1`–`wk-h4`, `wk-lead`, `wk-body`, `wk-body-italic`, `wk-small`, `wk-label`, `wk-eyebrow`                                                                             |
+| Spacing    | `p-wk-4`, `gap-wk-5`, `mt-wk-8` (scale `wk-1` 0.25rem to `wk-9` 6rem)                                                                                                                                   |
+| Corners    | `rounded-wk-sm` inputs and chips, `rounded-wk-md` buttons and cards, `rounded-wk-lg` panels and image frames, `rounded-wk-pill` pills                                                                   |
+| Widths     | `max-w-wk-page` for page content, `max-w-wk-measure` for reading columns                                                                                                                                |
+| Elevation  | `shadow-wk-float` for menus, popovers, dialogs only; cards stay flat on `bg-wk-surface-soft`                                                                                                            |
+| Transition | `wk-transition-colors` for hover colour changes; otherwise `duration-wk-quick` for colour and border, `duration-wk-settle` for movement, always with `ease-wk-calm` and `motion-reduce:transition-none` |
+| Focus      | `wk-focus-ring` on every interactive element                                                                                                                                                            |
 
 Theme rules:
 

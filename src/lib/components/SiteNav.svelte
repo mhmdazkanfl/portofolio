@@ -26,7 +26,7 @@
           aria-current={active ? "page" : undefined}
           onclick={onnavigate}
           class={[
-            "flex min-h-12 items-center whitespace-nowrap wk-focus-ring transition-colors duration-wk-quick ease-wk-calm wk-label motion-reduce:transition-none",
+            "flex min-h-12 items-center whitespace-nowrap wk-focus-ring wk-transition-colors wk-label",
             variant === "pills" ? "rounded-wk-pill px-wk-3" : "rounded-wk-md px-wk-4",
             active
               ? "bg-wk-surface-soft text-wk-link hover:bg-wk-surface-panel"
