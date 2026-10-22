@@ -44,6 +44,10 @@ Theme rules:
 - A design value missing from the tokens (a colour, size, or spacing step) becomes a new token in `weniko.css`, then its utility; arbitrary `[...]` classes and inline styles are reserved for layout values like `grid-cols-[1fr_2fr]`.
 - Lengths in tokens and styles are relative: `rem` for sizes and spacing (16px = 1rem), `ch` for text measures, `%` for proportional shapes.
 
+## Code quality
+
+After any code change, run `bun run format`, then `bun run lint` and `bun run check`. Fix every error and warning they report, then run them again. The change is done when all three finish clean, with zero errors and zero warnings.
+
 ## Git commits
 
 Every commit goes through the `git-commit` skill.
