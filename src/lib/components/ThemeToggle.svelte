@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTheme, type ThemeName } from "#lib/theme.svelte.ts";
+  import { getTheme, type ThemeName } from "#lib/context/theme.svelte.ts";
 
   type Props = {
     /** Switch only, no label, for tight spots like the tablet top bar. */

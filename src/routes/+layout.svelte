@@ -5,7 +5,7 @@
   import SiteHeader from "#lib/components/SiteHeader.svelte";
   import SiteNav from "#lib/components/SiteNav.svelte";
   import ThemeToggle from "#lib/components/ThemeToggle.svelte";
-  import { Theme, setTheme } from "#lib/theme.svelte.ts";
+  import { Theme, setTheme } from "#lib/context/theme.svelte.ts";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { NAV_ITEMS } from "#lib/constant.ts";
+  import { navIndex } from "#lib/utils.ts";
   import type { HTMLAttributes } from "svelte/elements";
 
   type Props = HTMLAttributes<HTMLElement> & {
@@ -11,23 +13,13 @@
 
   let { variant, onnavigate, ...rest }: Props = $props();
 
-  const navItems = [
-    { href: "/", label: "About me" },
-    { href: "/education", label: "Education" },
-    { href: "/experience", label: "Experience" },
-    { href: "/project", label: "Project" }
-  ] as const;
-
-  function isActive(href: string) {
-    const path = page.url.pathname;
-    return href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
-  }
+  const activeIndex = $derived(navIndex(page.url.pathname));
 </script>
 
 <nav aria-label="Main" {...rest}>
   <ul class={["flex", variant === "pills" ? "items-center gap-wk-1" : "flex-col gap-wk-1"]}>
-    {#each navItems as item (item.href)}
-      {@const active = isActive(item.href)}
+    {#each NAV_ITEMS as item, i (item.href)}
+      {@const active = i === activeIndex}
       <li>
         <a
           href={resolve(item.href)}

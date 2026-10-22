@@ -1,16 +1,8 @@
 import { browser } from "$app/env";
+import { THEME_SHIFT_MS, THEME_STORAGE_KEY } from "#lib/constant.ts";
 import { createContext } from "svelte";
 
 export type ThemeName = "light" | "dark";
-
-/** Must match the key used by the inline script in `src/app.html`. */
-const STORAGE_KEY = "theme";
-
-/**
- * How long `data-theme-shift` stays on <html>: the last colour layer's delay plus
- * its duration (`--wk-theme-shift-words` + `--wk-theme-shift` in weniko.css), with room to spare.
- */
-const SHIFT_MS = 1800;
 
 /**
  * The theme already on <html>. The inline script in `src/app.html` sets it before
@@ -37,7 +29,7 @@ export class Theme {
   toggle() {
     this.#current = this.#current === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem(STORAGE_KEY, this.#current);
+      localStorage.setItem(THEME_STORAGE_KEY, this.#current);
     } catch {
       // Storage can be blocked; the choice still holds for this visit.
     }
@@ -45,7 +37,7 @@ export class Theme {
     const root = document.documentElement;
     root.dataset.themeShift = "";
     clearTimeout(this.#shiftTimer);
-    this.#shiftTimer = setTimeout(() => delete root.dataset.themeShift, SHIFT_MS);
+    this.#shiftTimer = setTimeout(() => delete root.dataset.themeShift, THEME_SHIFT_MS);
   }
 }
 
