@@ -1,5 +1,6 @@
 <script lang="ts">
   import "../app.css";
+  import { page } from "$app/state";
   import favicon from "#lib/assets/favicon.svg";
   import SiteBrand from "#lib/components/SiteBrand.svelte";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
@@ -9,7 +10,8 @@
   import { PageTransition, setPageTransition } from "#lib/context/page-transition.svelte.ts";
   import { Theme, setTheme } from "#lib/context/theme.svelte.ts";
   import { fade } from "svelte/transition";
-  import { settle } from "#lib/utils.ts";
+  import { NAV_ITEMS, SITE_NAME } from "#lib/constant.ts";
+  import { navIndex, settle } from "#lib/utils.ts";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
@@ -19,12 +21,15 @@
   let content: HTMLElement | undefined;
   const transition = setPageTransition(new PageTransition(() => content));
 
+  const pageLabel = $derived(NAV_ITEMS[navIndex(page.url.pathname)]?.label);
+
   $effect(() => {
     document.documentElement.dataset.theme = theme.current;
   });
 </script>
 
 <svelte:head>
+  <title>{pageLabel ? `${pageLabel} · ${SITE_NAME}` : SITE_NAME}</title>
   <link rel="icon" href={favicon} />
 </svelte:head>
 
