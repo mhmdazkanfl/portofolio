@@ -1,4 +1,4 @@
-# caveman-commit
+# git-commit
 
 Terse Conventional Commits. Why over what.
 
@@ -11,7 +11,7 @@ Two modes: write a message to paste, or commit the working tree. When committing
 ## How to invoke
 
 ```
-/caveman-commit
+/git-commit
 ```
 
 Also triggers on phrases like "commit this", "write a commit", "commit message", "generate commit".
@@ -41,4 +41,4 @@ before 2026-06-01. Old route returns 410 after that date.
 ## See also
 
 - [`SKILL.md`](./SKILL.md) — full LLM-facing instructions
-- [Caveman README](../../README.md) — repo overview
+- Forked from `caveman-commit` in [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman). Maintained locally and kept out of `skills-lock.json`, so the skills CLI leaves it alone.

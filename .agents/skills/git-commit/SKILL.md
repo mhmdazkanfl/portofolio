@@ -1,9 +1,9 @@
 ---
-name: caveman-commit
+name: git-commit
 description: >
   Commit changes as one-logical-change patches with Conventional Commits
   messages compressed to intent only. Use for committing, "commit message",
-  /commit or /caveman-commit.
+  /commit or /git-commit.
 ---
 
 Write commit messages terse and exact. Conventional Commits format. No fluff. Why over what.
@@ -105,4 +105,4 @@ Always include body for: breaking changes, security fixes, data migrations, anyt
 
 ## Boundaries
 
-Never amends or rewrites existing commits. "stop caveman-commit" or "normal mode": revert to verbose commit style.
+Never amends or rewrites existing commits. "stop git-commit" or "normal mode": revert to verbose commit style.

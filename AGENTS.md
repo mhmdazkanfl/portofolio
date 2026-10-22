@@ -42,4 +42,4 @@ Theme rules:
 
 ## Git commits
 
-Every commit goes through the `caveman-commit` skill.
+Every commit goes through the `git-commit` skill.
