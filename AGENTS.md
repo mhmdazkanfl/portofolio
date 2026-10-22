@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Svelte
+
+Before writing, editing, or reviewing Svelte or SvelteKit code (`.svelte` components, `.svelte.ts`/`.svelte.js` modules, files under `src/routes`), load the `svelte-core-bestpractices` and `svelte-code-writer` skills.
+
 ## Design system
 
 All UI is built on the **Weniko** design system: calm, spacious, blue on warm off-white. Its tokens are Tailwind utilities under the `wk` key, defined in `src/lib/styles/weniko.css` (the single source of truth: read it for the full token list). Default Tailwind classes stay unmodified; the `wk` utilities sit beside them.
