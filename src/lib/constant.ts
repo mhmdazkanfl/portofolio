@@ -48,8 +48,8 @@ export type ElsewhereProfile = {
 };
 
 /**
- * Profiles on other sites, in display order. Each is a snapshot of that profile from 23 October 2026: GitHub through
- * its API, the rest from pages saved while signed in.
+ * Profiles on other sites, in display order. The fields between each `snapshot` marker pair are written by
+ * `bun run snapshot` (see scripts/snapshot/index.ts); everything else is hand-written.
  */
 export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
   {
@@ -58,12 +58,14 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
     label: "Instagram",
     handle: "@mhmdazkanfl",
     avatar: instagramAvatar,
+    // snapshot:instagram:start from 2026-10-23, written by `bun run snapshot`. Don't edit by hand.
     name: "Azkaaaaaaaaà",
     stats: [
       { value: 16, label: "posts" },
       { value: 462, label: "followers" },
       { value: 799, label: "following" }
     ]
+    // snapshot:instagram:end
   },
   {
     platform: "linkedin",
@@ -72,6 +74,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
     handle: "in/mhmdazkanfl",
     avatar: linkedinAvatar,
     banner: linkedinBanner,
+    // snapshot:linkedin:start from 2026-10-23, written by `bun run snapshot`. Don't edit by hand.
     name: "Muhammad Azka Naufal",
     bio: "Fullstack Developer | Android Developer | Desktop Developer",
     affiliation: "Freelance · Universitas Lampung",
@@ -80,6 +83,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
       { value: 425, label: "followers" },
       { value: 405, label: "connections" }
     ]
+    // snapshot:linkedin:end
   },
   {
     platform: "facebook",
@@ -87,9 +91,11 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
     label: "Facebook",
     handle: "@mhmdazkanfl",
     avatar: facebookAvatar,
+    // snapshot:facebook:start from 2026-10-23, written by `bun run snapshot`. Don't edit by hand.
     name: "Muhammad Azka Naufal",
     bio: "I like programming. thats it",
     stats: [{ value: 199, label: "friends" }]
+    // snapshot:facebook:end
   },
   {
     platform: "github",
@@ -97,6 +103,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
     label: "GitHub",
     handle: "@mhmdazkanfl",
     avatar: githubAvatar,
+    // snapshot:github:start from 2026-10-23, written by `bun run snapshot`. Don't edit by hand.
     name: "Muhammad Azka Naufal",
     bio: "Chillin",
     location: "Indonesia",
@@ -115,6 +122,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
         4, 4, 1, 2, 3, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 3, 0
       ]
     }
+    // snapshot:github:end
   },
   {
     platform: "threads",
@@ -122,6 +130,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
     label: "Threads",
     handle: "@mhmdazkanfl",
     avatar: threadsAvatar,
+    // snapshot:threads:start from 2026-10-23, written by `bun run snapshot`. Don't edit by hand.
     name: "Azkaaaaaaaaà",
     bio: "I like programming.",
     tags: ["programming", "sofwareengineer"],
@@ -129,6 +138,7 @@ export const ELSEWHERE_PROFILES: readonly ElsewhereProfile[] = [
       { value: 3, label: "threads" },
       { value: 8, label: "followers" }
     ]
+    // snapshot:threads:end
   }
 ];
 
