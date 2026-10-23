@@ -2,7 +2,7 @@
   import { resolve } from "$app/paths";
   import ElsewhereLink from "#lib/components/ElsewhereLink.svelte";
   import SkyHero from "#lib/components/SkyHero.svelte";
-  import { ELSEWHERE_PROFILES } from "#lib/constant.ts";
+  import { ELSEWHERE_PROFILES, EMAIL } from "#lib/constant.ts";
 </script>
 
 <SkyHero>
@@ -23,6 +23,14 @@
   <span class="text-wk-ink">reading</span>. I pick up new tools quickly and I'm always looking to learn more.
 </p>
 <p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body-italic">Design is the part I'm still working on.</p>
+<p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body">
+  Got something in mind?
+  <a
+    href="mailto:{EMAIL}"
+    class="rounded-wk-sm text-wk-link underline underline-offset-4 wk-focus-ring wk-transition-colors hover:text-wk-link-hover"
+    >Work with me</a
+  >.
+</p>
 
 <section aria-labelledby="elsewhere-heading" class="mt-wk-8">
   <h2 id="elsewhere-heading" class="wk-h3">My presence elsewhere</h2>

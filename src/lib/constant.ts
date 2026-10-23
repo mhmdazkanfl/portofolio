@@ -7,6 +7,8 @@ import linkedinBanner from "#lib/assets/banners/linkedin.jpg";
 
 export const SITE_NAME = "mhmdazkanfl";
 
+export const EMAIL = "mhmdazkanfl@gmail.com";
+
 /** Main navigation, in order. The page transition reads this order to pick its direction. */
 export const NAV_ITEMS = [
   { href: "/", label: "About me" },
