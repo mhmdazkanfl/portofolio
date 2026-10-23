@@ -42,15 +42,18 @@
     <ThemeToggle class="mt-auto w-full" />
   </aside>
 
-  <main class="mx-auto grid w-full max-w-wk-page content-start px-wk-5 py-wk-7 md:px-wk-6 lg:px-wk-8 lg:py-wk-9">
-    <div bind:this={content} class="col-start-1 row-start-1 min-w-0">
-      {@render children()}
-    </div>
-
-    {#if transition.loading}
-      <div transition:fade={settle()} class="col-start-1 row-start-1 self-start">
-        <PageLoading label="Loading {transition.loading}" />
+  <!-- A size container, so a page can bleed a full-width section out of the padded column. -->
+  <main class="@container min-w-0 overflow-x-clip">
+    <div class="mx-auto grid w-full max-w-wk-page content-start px-wk-5 py-wk-7 md:px-wk-6 lg:px-wk-8 lg:py-wk-9">
+      <div bind:this={content} class="col-start-1 row-start-1 min-w-0">
+        {@render children()}
       </div>
-    {/if}
+
+      {#if transition.loading}
+        <div transition:fade={settle()} class="col-start-1 row-start-1 self-start">
+          <PageLoading label="Loading {transition.loading}" />
+        </div>
+      {/if}
+    </div>
   </main>
 </div>
