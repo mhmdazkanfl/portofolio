@@ -1,6 +1,7 @@
 <script lang="ts">
   import bangkitCapstone from "#lib/assets/certificates/bangkit-capstone.jpg";
   import bangkitDistinction from "#lib/assets/certificates/bangkit-distinction.jpg";
+  import CertificateViewer from "#lib/components/CertificateViewer.svelte";
 
   type YearMonth = `${number}-${number}`;
 
@@ -15,6 +16,15 @@
     issued: YearMonth;
     certificate: { src: string; alt: string };
   };
+
+  let viewer = $state<CertificateViewer>();
+
+  /** Opens the certificate in place. Modified clicks still open it in a new tab. */
+  function view(event: MouseEvent & { currentTarget: HTMLAnchorElement }, certificate: Achievement["certificate"]) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    viewer?.open(event.currentTarget, certificate.src, certificate.alt);
+  }
 
   const monthYear = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -98,6 +108,7 @@
           href={achievement.certificate.src}
           target="_blank"
           rel="external noopener"
+          onclick={(event) => view(event, achievement.certificate)}
           class={[
             "mx-auto mt-auto -mb-wk-9 block w-11/12 overflow-hidden rounded-wk-md border border-wk-line wk-focus-ring",
             "transition duration-wk-settle ease-wk-calm motion-reduce:transition-none",
@@ -119,3 +130,5 @@
     {/each}
   </ul>
 </section>
+
+<CertificateViewer bind:this={viewer} />
