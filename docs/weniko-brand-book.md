@@ -112,7 +112,7 @@ Weniko's graphic vocabulary is deliberately small:
 - **The dawn dot**: one per view outside the logo (the logo's own dots don't count), always round, always `dawn`.
 - **Interface icons are Lucide** (version 1.51.0, ISC licence), through the `Icon` component: outline only, one `stroke-icon` (2px) line that never scales, round caps and joins, in `ink`, `ink-muted` or `link`. The 2px line is lighter than the 3px wind line on purpose: at 20 to 24px a 3px line closes up the shapes. 31 icons are included (no check badge: success is words and a still wind line); add more from the same Lucide version at the same weight. SVG copies for design tools are in the **Icons** asset group.
 - 20px icons beside 18px text, 24px alone. Icons support words and rarely replace them; a lone icon needs a `label`.
-- No filled, duotone or emoji icons, and no brand logos: social links stay as words.
+- No filled, duotone or emoji icons, and no brand logos: social links stay as words. One exception: the "My presence elsewhere" links on the About me page pair each word with that platform's own coloured logo (`BrandLogo`), and GitHub and Threads take `ink` because their marks are monochrome. Their hover cards (`ProfileCard`) mirror each platform's profile, so they show its round profile photo and, where the platform has one, its cover banner.
 
 ## Distinctive assets
 

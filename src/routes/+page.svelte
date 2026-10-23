@@ -1,5 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
+  import ElsewhereLink from "#lib/components/ElsewhereLink.svelte";
+  import { ELSEWHERE_PROFILES } from "#lib/constant.ts";
 </script>
 
 <h1 class="wk-h1">About me</h1>
@@ -18,3 +20,14 @@
   <span class="text-wk-ink">reading</span>. I pick up new tools quickly and I'm always looking to learn more.
 </p>
 <p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body-italic">Design is the part I'm still working on.</p>
+
+<section aria-labelledby="elsewhere-heading" class="mt-wk-8">
+  <h2 id="elsewhere-heading" class="wk-h3">My presence elsewhere</h2>
+  <ul class="mt-wk-5 flex flex-wrap gap-wk-3">
+    {#each ELSEWHERE_PROFILES as profile (profile.platform)}
+      <li>
+        <ElsewhereLink {profile} />
+      </li>
+    {/each}
+  </ul>
+</section>

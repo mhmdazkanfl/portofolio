@@ -82,6 +82,26 @@
   --color-wk-switch-leaf-light: #9cc66b;
   --color-wk-switch-trunk: #8a5d3f;
 
+  /* Third-party brand colours, only for their logos in the elsewhere links. */
+  --color-wk-brand-facebook: #0866ff;
+  --color-wk-brand-linkedin: #0a66c2;
+  --color-wk-brand-instagram-yellow: #ffd600;
+  --color-wk-brand-instagram-orange: #ff7a00;
+  --color-wk-brand-instagram-pink: #ff0069;
+  --color-wk-brand-instagram-purple: #d300c5;
+  --color-wk-brand-instagram-violet: #7638fa;
+  --spacing-wk-icon: 1.25rem;
+  --spacing-wk-hairline: 0.125rem;
+  --radius-wk-cell: 0.125rem;
+
+  /* Contribution heatmap, from no activity to the busiest days. */
+  --color-wk-heat-0: var(--color-wk-mist-wash);
+  --color-wk-heat-1: var(--color-wk-haze);
+  --color-wk-heat-2: var(--color-wk-horizon);
+  --color-wk-heat-3: var(--color-wk-open-blue);
+  --color-wk-heat-4: var(--color-wk-deep-sky);
+  --container-wk-card: 20rem;
+
   --inset-shadow-wk-well: inset 0 0.125rem 0.3125rem rgba(12, 26, 39, 0.4);
   --shadow-wk-raised: 0 0.0625rem 0.125rem rgba(12, 26, 39, 0.3), 0 0.1875rem 0.5rem rgba(12, 26, 39, 0.25);
 
@@ -142,6 +162,11 @@
   --color-wk-danger: #f2a48f;
   --color-wk-danger-soft: #3a1c16;
   --shadow-wk-float: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3), 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+  --color-wk-heat-0: #1e3d55;
+  --color-wk-heat-1: var(--color-wk-calm-blue);
+  --color-wk-heat-2: var(--color-wk-open-blue);
+  --color-wk-heat-3: var(--color-wk-horizon);
+  --color-wk-heat-4: var(--color-wk-haze);
 }
 
 @utility wk-display {
