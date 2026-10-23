@@ -6,7 +6,7 @@
   let { profile }: { profile: ElsewhereProfile } = $props();
 </script>
 
-<span class={["relative flex justify-end bg-wk-surface-soft p-wk-3", profile.banner ? "aspect-[4/1]" : "h-wk-7"]}>
+<span class={["relative flex justify-end bg-wk-surface-soft p-wk-3", profile.banner ? "aspect-4/1" : "h-wk-7"]}>
   {#if profile.banner}
     <img src={profile.banner} alt="" width="800" height="200" class="absolute inset-0 size-full object-cover" />
   {/if}
