@@ -102,6 +102,10 @@
   --color-wk-heat-4: var(--color-wk-deep-sky);
   --container-wk-card: 20rem;
 
+  /* The sky clock hero on the About me page. */
+  --spacing-wk-hero: 26rem;
+  --spacing-wk-hero-compact: 18rem;
+
   --inset-shadow-wk-well: inset 0 0.125rem 0.3125rem rgba(12, 26, 39, 0.4);
   --shadow-wk-raised: 0 0.0625rem 0.125rem rgba(12, 26, 39, 0.3), 0 0.1875rem 0.5rem rgba(12, 26, 39, 0.25);
 

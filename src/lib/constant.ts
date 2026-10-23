@@ -155,3 +155,6 @@ export const LOADING_LINES = [
 ] as const;
 
 export const THEME_STORAGE_KEY = "theme";
+
+/** Where I live, for the clock on the About me page. */
+export const LOCAL_TIME = { timeZone: "Asia/Jakarta", place: "Bandar Lampung", zone: "WIB" } as const;

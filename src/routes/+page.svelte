@@ -1,10 +1,13 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import ElsewhereLink from "#lib/components/ElsewhereLink.svelte";
+  import SkyHero from "#lib/components/SkyHero.svelte";
   import { ELSEWHERE_PROFILES } from "#lib/constant.ts";
 </script>
 
-<h1 class="wk-h1">About me</h1>
+<SkyHero>
+  <h1 class="wk-h1">About me</h1>
+</SkyHero>
 <p class="mt-wk-5 max-w-wk-measure text-wk-ink-muted wk-body">
   Hello, I'm <span class="text-wk-ink">Muhammad Azka Naufal</span>. I'm a
   <span class="text-wk-ink">software engineer</span> and a recent

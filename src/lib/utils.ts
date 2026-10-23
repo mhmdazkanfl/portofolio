@@ -44,3 +44,16 @@ export function settle() {
     easing: tokenEasing("--ease-wk-calm", styles)
   };
 }
+
+/** The wall-clock hour in a time zone, 0 to 24 with minutes and seconds as the fraction. */
+export function hourIn(timeZone: string, date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return part("hour") + part("minute") / 60 + part("second") / 3600;
+}
