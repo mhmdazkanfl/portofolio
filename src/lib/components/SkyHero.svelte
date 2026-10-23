@@ -7,7 +7,7 @@
   /** The page heading, set on the same row as the clock where the scene fades out. */
   let { children }: { children: Snippet } = $props();
 
-  const { timeZone, place, zone } = LOCAL_TIME;
+  const { timeZone, place } = LOCAL_TIME;
   const MINUTE_MS = 60_000;
 
   const timeFormat = new Intl.DateTimeFormat("en-GB", {
@@ -58,7 +58,7 @@
   {@render children()}
 
   <section aria-labelledby="sky-clock-place">
-    <p id="sky-clock-place" class="wk-eyebrow text-wk-ink-muted">{place} · {zone}</p>
+    <p id="sky-clock-place" class="wk-eyebrow text-wk-ink-muted">{place}</p>
     <p class="mt-wk-2 flex flex-wrap items-baseline gap-x-wk-3">
       <time datetime={now.toISOString()} class="text-wk-ink tabular-nums wk-h3">{time}</time>
       <span class="text-wk-ink-muted wk-small">{date}</span>
