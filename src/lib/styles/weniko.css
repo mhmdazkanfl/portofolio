@@ -100,6 +100,11 @@
   --color-wk-heat-2: var(--color-wk-horizon);
   --color-wk-heat-3: var(--color-wk-open-blue);
   --color-wk-heat-4: var(--color-wk-deep-sky);
+
+  /* The faint weather chart behind every page: isobars, wind streaks, and H and L marks. */
+  --color-wk-chart-isobar: rgba(35, 91, 132, 0.12);
+  --color-wk-chart-gust: rgba(35, 91, 132, 0.18);
+  --color-wk-chart-mark: rgba(35, 91, 132, 0.14);
   --container-wk-card: 20rem;
 
   /* The sky clock hero on the About me page. */
@@ -171,6 +176,10 @@
   --color-wk-heat-2: var(--color-wk-open-blue);
   --color-wk-heat-3: var(--color-wk-horizon);
   --color-wk-heat-4: var(--color-wk-haze);
+
+  --color-wk-chart-isobar: rgba(127, 182, 220, 0.1);
+  --color-wk-chart-gust: rgba(127, 182, 220, 0.15);
+  --color-wk-chart-mark: rgba(127, 182, 220, 0.12);
 }
 
 @utility wk-display {

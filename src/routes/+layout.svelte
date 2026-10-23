@@ -6,6 +6,7 @@
   import SiteHeader from "#lib/components/SiteHeader.svelte";
   import SiteNav from "#lib/components/SiteNav.svelte";
   import ThemeToggle from "#lib/components/ThemeToggle.svelte";
+  import WeatherChart from "#lib/components/WeatherChart.svelte";
   import PageLoading from "#lib/components/PageLoading.svelte";
   import { PageTransition, setPageTransition } from "#lib/context/page-transition.svelte.ts";
   import { Theme, setTheme } from "#lib/context/theme.svelte.ts";
@@ -33,7 +34,9 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="min-h-dvh bg-wk-surface text-wk-ink lg:grid lg:grid-cols-[16rem_1fr]">
+<WeatherChart />
+
+<div class="min-h-dvh text-wk-ink lg:grid lg:grid-cols-[16rem_1fr]">
   <SiteHeader />
 
   <aside class="sticky top-0 hidden h-dvh flex-col gap-wk-7 border-r border-wk-line px-wk-5 py-wk-8 lg:flex">
