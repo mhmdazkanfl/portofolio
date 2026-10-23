@@ -19,6 +19,10 @@
   onkeydown={(event) => {
     if (event.key === "Escape") closeMenu();
   }}
+  onpointerdown={(event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest('#mobile-menu, [aria-controls="mobile-menu"]')) closeMenu();
+  }}
 />
 
 <header class="sticky top-0 z-10 border-b border-wk-line bg-wk-surface lg:hidden">
