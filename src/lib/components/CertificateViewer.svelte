@@ -97,7 +97,7 @@
   }}
   onclose={reset}
   onclick={close}
-  class="m-0 size-full max-h-none max-w-none place-items-center bg-transparent p-wk-5 backdrop:bg-wk-scrim open:grid"
+  class="m-0 size-full max-h-none max-w-none place-items-center overflow-clip bg-transparent p-wk-5 backdrop:bg-wk-scrim open:grid"
 >
   {#if shown}
     <img
