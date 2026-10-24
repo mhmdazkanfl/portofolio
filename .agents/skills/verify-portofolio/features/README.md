@@ -15,7 +15,7 @@ This folder is the maintained source for verifying what visitors see on the port
 - Prefer roles and accessible names (`find role link --name "Education"`) over refs, CSS, or position.
 - Take commands literally. Keep quoted names unchanged.
 - Run browser actions through `$V browser` and open pages with `$V open <path>`.
-- Wait on a condition with `$V browser wait --fn`, never a fixed sleep. The one exception is the transition recorder in `navigation.md`, which waits a fixed time on purpose.
+- Wait on a condition with `$V browser wait --fn`, never a fixed sleep. The one exception is the gap between screenshots in a motion check, which is a fixed time on purpose.
 - Changing the viewport or media does not reload the page. Run `$V open` after either.
 
 ## Proof and skip reporting
@@ -44,4 +44,6 @@ Keep implementation details out of the map. Name only visitor paths, stable hand
 - [Page transitions](./page-transitions.md) covers the line-by-line glide between pages and its direction, axis, and reduced-motion behaviour.
 - [Theme switch](./theme.md) covers light and dark, the saved choice, and a first visit that follows the device setting.
 - [Phone menu](./phone-menu.md) covers opening and closing the menu and the nav and theme switch inside it.
-- [Home page](./home.md) covers the brand link, the hero copy, and the docs link.
+- [Home page](./home.md) covers the brand link, the sky hero and its clock, the intro and email link, and the profile links with their hover cards.
+- [Education](./education.md) covers the degree, the achievement cards, and the certificate viewer.
+- [Weather chart](./weather-chart.md) covers the faint chart drifting behind every page.

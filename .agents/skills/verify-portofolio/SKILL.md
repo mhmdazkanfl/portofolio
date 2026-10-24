@@ -1,6 +1,6 @@
 ---
 name: verify-portofolio
-description: Launch the mhmdazkanfl portfolio site (SvelteKit + Vite) on its own port and drive it in a real headless browser with agent-browser to prove a UI change works, the way a visitor uses it. Use after changing anything under src/, to check navigation, page transitions, the theme switch, or the mobile menu, or when asked to verify, screenshot, or demo the site.
+description: Launch the mhmdazkanfl portfolio site (SvelteKit + Vite) on its own port and drive it in a real headless browser with agent-browser to prove a UI change works, the way a visitor uses it. Use after changing anything under src/, to check navigation, page transitions, the theme switch, the mobile menu, the home page, or the certificate viewer, or when asked to verify, screenshot, or demo the site.
 ---
 
 # Verify the portfolio site
@@ -59,8 +59,10 @@ Stable handles. Prefer these to refs or CSS:
 | Phone menu panel | `#mobile-menu`, only in the DOM while open |
 | Page heading | the single `h1` |
 | Loading line | `role="status"` named `Loading <page>` |
+| Profile card | the element named by the link's `aria-describedby`; its parent carries `hidden` while shut |
+| Certificate viewer | `dialog[aria-label=Certificate]`, opened by links named `View certificate: …`, closed by `find role button --name "Close"` |
 
-Wait on state, never a fixed sleep. `$V browser wait --fn '<js>'` takes any JS condition, for example `location.pathname === "/education"`. After a nav click, also wait for `document.getAnimations().length === 0` before the next click, because a click made while the page glides in can be lost.
+Wait on state, never a fixed sleep. `$V browser wait --fn '<js>'` takes any JS condition, for example `location.pathname === "/education"`. After a nav click, also wait for `document.getAnimations().length === 0` before the next click, because a click made while the page glides in can be lost. The certificate viewer is the exception: its animations stay listed while it is open, so `education.md` waits for them to finish instead.
 
 The DOM holds two copies of the nav and the theme switch (top bar and sidebar), and the layout's CSS hides one. `snapshot -i` and `find role` see only the visible copy. A raw `document.querySelectorAll` sees both.
 
