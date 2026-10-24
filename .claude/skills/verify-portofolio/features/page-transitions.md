@@ -35,12 +35,13 @@ IDLE='document.getAnimations().length === 0'
 - **Tablet.** Run `$V browser set viewport 900 800` and `$V open /`, then record a forward move. It prints `["none","calc(-2rem)"] | ["calc(2rem)","0px"]`. A single value is the x axis.
 - **Phone.** Run `$V browser set viewport 390 844` and `$V open /`, open the menu as in `phone-menu.md`, then record a move to `Project`. It prints the desktop forward output, because the phone uses the y axis.
 - **Reduced motion.** Run `$V browser set media light reduced-motion` and `$V open /`, then record a forward move. It prints `["none","0px calc(0rem)"] | ["0px calc(0rem)","0px"]`: both animations still start, with no distance and no duration, so the new page appears at once.
+- **Slow page.** Run `$V open /` at desktop, wait for `$IDLE`, then `$V throttle 3000`. Click `Experience` and run `$V browser wait --fn '!!document.querySelector("[role=status][aria-label=\"Loading Experience\"]")'`. `$V browser eval 'document.querySelector("[role=status]").parentElement.innerText'` prints one calm line of copy. Run `$V proof motion-loading-desktop`, then `$V throttle off`. The status goes away and the `h1` reads `Experience`.
 - **Proof.** Keep the recorder outputs, plus `$V browser screenshot "$($V evidence)/motion-after.png"` after the last move.
 
 ## Gotchas
 
 - A recorder that polls `document.getAnimations()` misses the zero-length animations of reduced motion on some runs. Wrapping `animate`, as `REC` does, catches every one.
-- Dev-server pages load in milliseconds, so `motion-loading` almost never shows. Its line appears only after the old page has left plus `--wk-loading-delay`. This map cannot trigger it on demand. Report it as not reached rather than as verified.
+- Dev-server pages load in milliseconds, so `motion-loading` never shows without `$V throttle`. Its line appears only after the old page has left plus `--wk-loading-delay` (200ms). Always run `$V throttle off` afterwards, or every later step crawls.
 - A click made while the previous page is still gliding in can be lost. Wait for `$IDLE` before each recorded click.
 - Clicking the current page's link does nothing. That is expected, not a failure.
 - `set media` replaces both settings at once. `set media dark` after `light reduced-motion` turns reduced motion off, so pass `reduced-motion` every time you need it.

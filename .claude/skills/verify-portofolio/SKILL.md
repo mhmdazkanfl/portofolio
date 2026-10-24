@@ -31,7 +31,11 @@ This runs `bun install` if `node_modules` is missing, then `bun run dev` on `127
 $V doctor
 ```
 
-This is read-only. It checks that the server process is alive, that our process group holds the port, and that `/` renders the site. It also prints the commit the server launched at, whether the tree has changes, the evidence folder, and the browser session name. Run it first whenever a command fails or a page looks wrong. Any `FAIL` line means `$V stop` then `$V launch`.
+This is read-only. It checks that the server process is alive, that our process group holds the port, and that `/` renders the site. Once the browser session is open, it also checks that the session's tab is on our URL and that no page error is waiting unreported. It prints the commit the server launched at, whether the tree has changes, and the evidence folder. Run it first whenever a command fails or a page looks wrong.
+
+- A server `FAIL` means `$V stop` then `$V launch`.
+- A tab `FAIL` means the session wandered off, for example to a new tab or `about:blank`. Run `$V open /`.
+- An unreported page error `FAIL` means run `$V check` and read the errors before trusting anything driven since the last check.
 
 ## Drive
 
@@ -68,9 +72,27 @@ The DOM holds two copies of the nav and the theme switch (top bar and sidebar), 
 
 The feature map in `features/` holds the recipe for each feature. Read `features/README.md` first.
 
+### Beyond agent-browser
+
+`verify.sh` adds what agent-browser can't do on its own here:
+
+- **`$V check`** prints page errors, console errors, and console warnings since the last check, then fails if there were any. agent-browser keeps page errors for the whole session, and `errors --clear` does not empty them, so `check` remembers how many it has reported. Its plain `errors` output also prints a bare `✗` with no text. Use `check`, or `errors --json`, never plain `errors`.
+- **`$V throttle <ms>`** adds `<ms>` of latency to every request from the site's tab and turns the cache off, through raw CDP. It holds until `$V throttle off` or `$V stop`. Use it to reach slow-load states.
+- **`$V tap <x> <y>`** sends one real touch tap (pointer type `touch`) at a viewport point through CDP. agent-browser's own `tap` works only on iOS, and its `click` is always a mouse.
+- **`VERIFY_INIT=<file.js> $V ...`** drives a separate session, `verify-portofolio-<port>-<file name>`, that runs the init script before every page loads. Use it to fake what a visitor can't change, such as the clock. Pass the same `VERIFY_INIT` to every command for that session. `$V stop` closes it with the rest.
+
+agent-browser built-ins worth reaching for, all local and offline:
+
+- `$V browser a11y` runs an axe-core audit on the current page. The canvases behind the text leave `color-contrast` as `incomplete`, which is expected; a `violations` entry is not.
+- `$V browser diff screenshot --baseline <png>` reports the share of pixels that changed. It exits 0 either way, so read its output.
+- `$V browser profiler start` then `profiler stop <file>.json` records a CPU profile, and `trace start` and `trace stop <file>.json` a full DevTools trace. Use them when a change touches the sky scene or the weather chart.
+- `$V browser vitals` prints LCP, CLS, TTFB, and FCP for the current page.
+
 ## Evidence
 
 Save everything under the folder that `$V evidence` prints, `.verify/evidence/<run-id>/`. It is gitignored and survives `stop`. Name files `<feature-id>-<step>.<ext>`.
+
+- **UI proof in one step:** `$V proof <feature-id>-<layout>` saves `<name>.png`, `<name>.aria.txt` (`snapshot -i`), and `<name>.check.txt` (`$V check`). It fails, and prints the errors, if the page logged any since the last check.
 
 - **Screenshot:** `$V browser screenshot "$($V evidence)/theme-dark.png"`. Take one at each state change, not only the last.
 - **Accessibility tree:** `$V browser snapshot -i > "$($V evidence)/nav-education.aria.txt"`.
@@ -82,6 +104,8 @@ Proof standards:
 - Capture the action and the state that results, then read the state back a second way. A theme change is proved by the button's new name, then `data-theme` on `<html>`, then `localStorage.theme`, then a reload that keeps it.
 - A route change on desktop proves nothing for tablet or phone. Each layout has its own nav entry point. Verify each one the change touched.
 - The site makes no network writes, so a side effect means browser state (`localStorage`, URL, history).
+- A step is not proved while `$V check` reports errors. End each recipe with `$V check` or a `$V proof`.
+- Screenshots of the sky scene's WebGL canvas can freeze in headless Chrome while the scene keeps drawing. Prove canvas motion from pixels read inside the page, as `home.md` does, never from canvas crops alone.
 
 ## Cleanup
 
@@ -89,8 +113,8 @@ Proof standards:
 $V stop
 ```
 
-This closes the agent-browser session, kills the server's process group (only what `launch` started), and deletes `.verify/run/<port>/`. It keeps `.verify/evidence/`. Run it after every run, including failed ones. If `launch` fails it cleans up after itself and prints the server log.
+This closes every agent-browser session for the port (init-script ones too), stops any `throttle`, kills the server's process group (only what `launch` started), and deletes `.verify/run/<port>/`. It keeps `.verify/evidence/`. Run it after every run, including failed ones. If `launch` fails it cleans up after itself and prints the server log.
 
 ## Helpers
 
-`verify.sh` subcommands: `launch`, `doctor`, `url` (prints the base URL), `evidence` (prints the evidence folder), `open [path]`, `browser <agent-browser args...>`, `stop`. Set `VERIFY_PORT` for a non-default instance. Server output goes to `.verify/run/<port>/server.log`. Read it when a page errors, along with `$V browser errors` and `$V browser console`.
+`verify.sh` subcommands: `launch`, `doctor`, `url` (prints the base URL), `evidence` (prints the evidence folder), `open [path]`, `check`, `proof <name>`, `throttle <ms>|off`, `tap <x> <y>`, `browser <agent-browser args...>`, `stop`. Set `VERIFY_PORT` for a non-default instance and `VERIFY_INIT` for an init-script session. `throttle` and `tap` run `cdp.ts` in this folder with `bun`; it needs the session's tab to be on our URL. `check` needs `jq`. Server output goes to `.verify/run/<port>/server.log`. Read it when a page errors, along with `$V browser errors` and `$V browser console`.

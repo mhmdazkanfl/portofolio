@@ -21,7 +21,8 @@ This folder is the maintained source for verifying what visitors see on the port
 ## Proof and skip reporting
 
 - Capture the action and the state that results, not only the final screen.
-- UI proof is a `snapshot -i` text file plus a screenshot, both in `$($V evidence)`.
+- UI proof is a `snapshot -i` text file plus a screenshot, both in `$($V evidence)`. `$V proof <id>-<layout>` saves both, plus a `$V check` of page and console errors.
+- A recipe is not passed while `$V check` reports errors. End every recipe with `$V check` or a `$V proof`.
 - State proof is an `eval` read-back of the stored value (`localStorage`, `data-theme`, `aria-current`, URL).
 - Name each artifact with the feature's sub-feature ID and the layout used.
 - Report an unreachable path with the command you tried and the precondition that was missing.

@@ -34,7 +34,7 @@ Preconditions:
 - **Walk the rest.** Before each click, wait for the last page to settle with `$V browser wait --fn 'document.getAnimations().length === 0'`. Repeat for `Experience` and `Project`, then click `About me`. Each `h1` and title match its link, `/` included: `About me` and `About me · mhmdazkanfl`.
 - **Brand link.** From `/project`, run `$V browser find role link click --name "mhmdazkanfl"` and wait for `location.pathname === "/"`.
 - **Tablet.** Run `$V browser set viewport 900 800` and `$V open /`. Then repeat Go to Education. `snapshot -i` shows the nav in the top bar next to the theme switch, with no sidebar.
-- **Proof.** Run `$V browser snapshot -i > "$($V evidence)/nav-desktop-education.aria.txt"` and `$V browser screenshot "$($V evidence)/nav-desktop-education.png"` on each page, with the matching layout in the file name for tablet.
+- **Proof.** Run `$V proof nav-desktop-<page>` on each page, with the matching layout in the name for tablet.
 
 ## Gotchas
 
