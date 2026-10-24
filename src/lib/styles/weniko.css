@@ -1,21 +1,21 @@
 @font-face {
   font-family: "Quicksand";
-  src: url("../assets/fonts/Quicksand-Variable.woff2") format("woff2");
-  font-weight: 300 700;
+  src: url("../assets/fonts/subset/Quicksand-Variable.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Source Serif 4";
-  src: url("../assets/fonts/SourceSerif4-Variable.woff2") format("woff2");
-  font-weight: 200 900;
+  src: url("../assets/fonts/subset/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Source Serif 4";
-  src: url("../assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2");
-  font-weight: 200 900;
+  src: url("../assets/fonts/subset/SourceSerif4-Italic-Variable.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
