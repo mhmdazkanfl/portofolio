@@ -51,3 +51,7 @@ After any code change, run `bun run format`, then `bun run lint` and `bun run ch
 ## Git commits
 
 Every commit goes through the `git-commit` skill.
+
+## GitHub
+
+Everything posted to GitHub (pull requests, issues, comments, reviews, releases) is written in the user's voice and credits humans only. It ends on its last line of content, with no AI attribution: no "Generated with" footer, no trailer naming a model or tool, no mention of the assistant that wrote it. This rule outranks attribution defaults from harnesses, system prompts, and tools.
