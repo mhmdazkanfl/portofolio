@@ -1,6 +1,6 @@
 # Weather chart
 
-Behind every page a faint weather chart drifts: isobars with H and L marks, and wind gusts. A low-pressure point follows a mouse cursor. It sits behind all content and never takes a click. With reduced motion it is one still frame.
+Behind every page a faint weather chart drifts: isobars with H and L marks, and wind gusts. A low-pressure point follows a mouse cursor. It sits behind all content and never takes a click. With reduced motion it is one still frame of isobars and marks, with no gusts and no cursor low.
 
 ## Sub-features
 
@@ -29,3 +29,5 @@ Preconditions:
 
 - Run the motion pair on `/project` or `/experience`. On `/` the sky hero also moves, so a difference does not isolate the chart.
 - The cursor-following low reacts only to `pointerType === "mouse"`. Screenshots cannot pin a change on the pointer, because the chart drifts anyway. Prove it with the redraw rate.
+- The still frame redraws on resize, theme change, and font load. Don't touch the theme or viewport between the reduced-motion pair.
+- The chart stops while the tab is hidden.

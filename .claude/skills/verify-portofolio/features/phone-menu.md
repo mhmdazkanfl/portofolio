@@ -37,4 +37,4 @@ Preconditions:
 - The open panel floats over the top of the page, down to about y 380 at `390 844`. `click 'main h1'` hits the panel, so tap lower for an outside tap.
 - The panel slides for about 400ms. Wait for `#mobile-menu` to appear or go, not for a time. A click inside the panel while it is still sliding in can miss its target, so wait for `document.getAnimations().length === 0` after it appears.
 - At `48rem` and wider there is no menu button, so `find role button --name "Open menu"` fails. Check the viewport before you call that a bug.
-- Changing the viewport does not close an open menu. Reopen the page with `$V open` after resizing.
+- Changing the viewport does not close an open menu. At `48rem` and wider, `#mobile-menu` stays in the DOM but hidden, so `wait '#mobile-menu'` passes while nothing shows. Reopen the page with `$V open` after resizing.

@@ -32,13 +32,13 @@ Preconditions:
 - **Check the title.** Run `$V browser get title`. It prints `Education · mhmdazkanfl`.
 - **Check client-side.** Run `$V browser eval 'String(window.__verifyMarker)'`. It prints `"1"`. `undefined` means the page fully reloaded.
 - **Walk the rest.** Before each click, wait for the last page to settle with `$V browser wait --fn 'document.getAnimations().length === 0'`. Repeat for `Experience` and `Project`, then click `About me`. Each `h1` and title match its link, `/` included: `About me` and `About me · mhmdazkanfl`.
-- **Brand link.** From `/project`, run `$V browser find role link click --name "mhmdazkanfl"` and wait for `location.pathname === "/"`.
+- **Brand link.** From `/project`, run `$V browser find role link click --name "mhmdazkanfl"` and wait for `location.pathname === "/"`, then for `document.getAnimations().length === 0`, because going home glides too.
 - **Tablet.** Run `$V browser set viewport 900 800` and `$V open /`. Then repeat Go to Education. `snapshot -i` shows the nav in the top bar next to the theme switch, with no sidebar.
 - **Proof.** Run `$V proof nav-desktop-<page>` on each page, with the matching layout in the name for tablet.
 
 ## Gotchas
 
-- Each nav and theme switch exists twice in the DOM. A raw `querySelectorAll("a[aria-current=page]")` returns two links. Filter with `checkVisibility()`, or use `snapshot -i`.
+- Each nav, theme switch, and brand link exists twice in the DOM, and the nav and theme switch three times while the phone menu is open. A raw `querySelectorAll("a[aria-current=page]")` returns two or three links. Filter with `checkVisibility()`, or use `snapshot -i`.
 - `$V open <path>` is a full load and resets the marker. Use it only to start a step, never to prove `nav-client`.
 - `aria-current` moves the moment you click, before the next page arrives. Wait for the pathname before you assert on the heading.
 - A click made while the new page is still gliding in can be lost. Wait for `document.getAnimations().length === 0` between clicks.

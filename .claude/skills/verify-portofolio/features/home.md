@@ -8,7 +8,7 @@ The About me page at `/` opens with the sky hero: a short, full-width band that 
 - `home-scene` is the opaque `<canvas aria-hidden="true">` above the heading, masked to fade into the page at its bottom.
 - `home-intro` shows the `About me` heading, the intro paragraph, and the `Work with me` link to `mailto:mhmdazkanfl@gmail.com`.
 - `home-elsewhere` shows five links (Instagram, LinkedIn, Facebook, GitHub, Threads), each named `<Site> (opens in a new tab)`.
-- `home-card` opens a profile card for a link: after a short delay on hover, at once on focus. It closes on pointer leave, blur, or Escape. Touch has no card; a tap follows the link. GitHub's card adds `N contributions in <year>`.
+- `home-card` opens a profile card for a link: 400ms after hover starts, at once on focus. It closes on pointer leave, blur, or Escape. Touch has no card; a tap follows the link. GitHub's card adds `N contributions in <year>`.
 - `home-brand` shows the `mhmdazkanfl` brand link with its dot at every layout.
 
 ## How to get to it (user POV)
