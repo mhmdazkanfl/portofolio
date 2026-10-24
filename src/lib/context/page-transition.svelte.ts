@@ -1,7 +1,7 @@
 import { beforeNavigate, onNavigate } from "$app/navigation";
 import { NAV_ITEMS } from "#lib/constant.ts";
 import { navIndex, tokenMs } from "#lib/utils.ts";
-import { createContext } from "svelte";
+import { createContext, onMount } from "svelte";
 import { prefersReducedMotion } from "svelte/motion";
 
 type Motion = {
@@ -16,6 +16,14 @@ type Motion = {
 };
 
 type Move = { label: string; direction: 1 | -1; reverse: boolean; motion: Motion };
+
+type Parts = {
+  content: () => Element | undefined;
+  sidebar: () => Element | undefined;
+  topBar: () => Element | undefined;
+};
+
+type Step = { line: Element; from: string; delay: number };
 
 function linesOf(container: Element): Element[] {
   let el = container;
@@ -42,9 +50,26 @@ function readMotion(): Motion {
   };
 }
 
-function offset({ axis, distance }: Motion, side: number) {
+function offset(axis: Motion["axis"], distance: string, side: number) {
   const d = `calc(${side} * ${distance})`;
   return axis === "y" ? `0 ${d}` : `${d} 0`;
+}
+
+function shown(el: Element | undefined): el is Element {
+  return !!el && getComputedStyle(el).display !== "none";
+}
+
+/** The sidebar slides in from the left; halfway through, the top bar and content lines drop in, top to bottom. */
+function entrance(motion: Motion, content: Element, sidebar: Element | undefined, topBar: Element | undefined): Step[] {
+  const { inDuration, inStagger, distance } = motion;
+  const side = shown(sidebar) ? [{ line: sidebar, from: offset("x", distance, -1), delay: 0 }] : [];
+  const start = side.length ? inDuration / 2 : 0;
+  const column = [...(shown(topBar) ? [topBar] : []), ...linesOf(content)].map((line, i) => ({
+    line,
+    from: offset("y", distance, -1),
+    delay: start + i * inStagger
+  }));
+  return [...side, ...column];
 }
 
 /**
@@ -54,7 +79,8 @@ function offset({ axis, distance }: Motion, side: number) {
  * list; going to an earlier one, it moves down (right on tablet). Clicking again
  * mid-transition carries the lines on from where they are. If the next page is
  * still loading once the old one has left, `loading` names it so the layout can
- * show the loading wind line.
+ * show the loading wind line. On a fresh load, the sidebar slides in from the left,
+ * then the top bar and content lines drop in from above, top to bottom.
  *
  * Create during component setup.
  */
@@ -62,14 +88,16 @@ export class PageTransition {
   /** The nav label still loading once the old page has left, or null. */
   loading = $state<string | null>(null);
 
-  #getContainer: () => Element | undefined;
+  #parts: Parts;
   #running: Animation[] = [];
   #move: { id: number; plan: Move; exit: Promise<boolean> } | null = null;
   #nextId = 0;
   #loadingTimer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(getContainer: () => Element | undefined) {
-    this.#getContainer = getContainer;
+  constructor(parts: Parts) {
+    this.#parts = parts;
+
+    onMount(() => this.#enter());
 
     beforeNavigate((navigation) => {
       if (navigation.willUnload) return;
@@ -118,12 +146,37 @@ export class PageTransition {
     const from = navIndex(fromPath);
     const to = navIndex(toPath);
     const label = NAV_ITEMS[to]?.label;
-    if (from < 0 || !label || from === to || !this.#getContainer()) return null;
+    if (from < 0 || !label || from === to || !this.#parts.content()) return null;
 
     const motion = readMotion();
     const direction = to > from ? 1 : -1;
     const reverse = motion.axis === "y" && direction < 0;
     return { label, direction, reverse, motion };
+  }
+
+  #enter() {
+    const root = document.documentElement;
+    const content = this.#parts.content();
+    if (root.dataset.pageEnter === undefined || !content) return;
+
+    const motion = readMotion();
+    const steps = entrance(motion, content, this.#parts.sidebar(), this.#parts.topBar());
+    const lines: Animation[] = [];
+    for (const { line, from, delay } of steps) {
+      const animation = line.animate(
+        [
+          { opacity: 0, translate: from },
+          { opacity: 1, translate: "0 0" }
+        ],
+        { duration: motion.inDuration, delay, easing: motion.easing, fill: "backwards" }
+      );
+      // Only content lines hand off to a nav click; the chrome finishes its own glide.
+      if (content.contains(line)) lines.push(animation);
+    }
+    // The backwards fill now holds every part hidden, so dropping the attribute in
+    // this same turn hands over without a painted frame of visible content.
+    delete root.dataset.pageEnter;
+    this.#running = lines;
   }
 
   #stopLoading() {
@@ -132,7 +185,7 @@ export class PageTransition {
   }
 
   #leave(plan: Move | null) {
-    const container = this.#getContainer();
+    const container = this.#parts.content();
     const current = (container ? linesOf(container) : []).map((line) => {
       const { opacity, translate } = getComputedStyle(line);
       return { line, state: { opacity: Number(opacity), translate } };
@@ -148,7 +201,7 @@ export class PageTransition {
       const fresh = state.opacity >= 1;
       const position = fresh ? queued++ : 0;
       const delay = fresh ? (reverse ? queue - 1 - position : position) * motion.outStagger : 0;
-      return line.animate([state, { opacity: 0, translate: offset(motion, -direction) }], {
+      return line.animate([state, { opacity: 0, translate: offset(motion.axis, motion.distance, -direction) }], {
         duration: motion.outDuration * state.opacity,
         delay,
         easing: motion.easing,
@@ -158,13 +211,13 @@ export class PageTransition {
   }
 
   #arrive({ motion, direction, reverse }: Move) {
-    const container = this.#getContainer();
+    const container = this.#parts.content();
     if (!container) return;
     const lines = linesOf(container);
     this.#running = lines.map((line, i) =>
       line.animate(
         [
-          { opacity: 0, translate: offset(motion, direction) },
+          { opacity: 0, translate: offset(motion.axis, motion.distance, direction) },
           { opacity: 1, translate: "0 0" }
         ],
         {

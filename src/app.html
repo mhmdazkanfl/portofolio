@@ -18,6 +18,14 @@
         }
         document.documentElement.dataset.theme = theme;
       })();
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.dataset.pageEnter = "";
+        setTimeout(function () {
+          delete root.dataset.pageEnter;
+        }, 4000);
+      })();
     </script>
     %sveltekit.head%
   </head>

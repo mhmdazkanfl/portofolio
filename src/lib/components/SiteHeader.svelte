@@ -5,6 +5,8 @@
   import { slide } from "svelte/transition";
   import { settle } from "#lib/utils.ts";
 
+  let { element = $bindable() }: { element?: HTMLElement } = $props();
+
   let menuOpen = $state(false);
 
   const bar =
@@ -25,7 +27,10 @@
   }}
 />
 
-<header class="sticky top-0 z-10 border-b border-wk-line bg-wk-surface lg:hidden">
+<header
+  bind:this={element}
+  class="sticky top-0 z-10 border-b border-wk-line bg-wk-surface in-data-page-enter:opacity-0 lg:hidden"
+>
   <div class="mx-auto flex max-w-wk-page items-center justify-between gap-wk-4 px-wk-5 py-wk-3 md:px-wk-6">
     <SiteBrand onclick={closeMenu} />
 

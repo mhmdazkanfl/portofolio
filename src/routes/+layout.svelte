@@ -20,7 +20,11 @@
   const theme = setTheme(new Theme());
 
   let content: HTMLElement | undefined;
-  const transition = setPageTransition(new PageTransition(() => content));
+  let sidebar: HTMLElement | undefined;
+  let topBar: HTMLElement | undefined = $state();
+  const transition = setPageTransition(
+    new PageTransition({ content: () => content, sidebar: () => sidebar, topBar: () => topBar })
+  );
 
   const pageLabel = $derived(NAV_ITEMS[navIndex(page.url.pathname)]?.label);
 
@@ -37,9 +41,12 @@
 <WeatherChart />
 
 <div class="min-h-dvh text-wk-ink lg:grid lg:grid-cols-[16rem_1fr]">
-  <SiteHeader />
+  <SiteHeader bind:element={topBar} />
 
-  <aside class="sticky top-0 hidden h-dvh flex-col gap-wk-7 border-r border-wk-line px-wk-5 py-wk-8 lg:flex">
+  <aside
+    bind:this={sidebar}
+    class="sticky top-0 hidden h-dvh flex-col gap-wk-7 border-r border-wk-line px-wk-5 py-wk-8 in-data-page-enter:opacity-0 lg:flex"
+  >
     <SiteBrand />
     <SiteNav variant="stack" />
     <ThemeToggle class="mt-auto w-full" />
@@ -48,7 +55,7 @@
   <!-- A size container, so a page can bleed a full-width section out of the padded column. -->
   <main class="@container min-w-0 overflow-x-clip">
     <div class="mx-auto grid w-full max-w-wk-page content-start px-wk-5 py-wk-7 md:px-wk-6 lg:px-wk-8 lg:py-wk-9">
-      <div bind:this={content} class="col-start-1 row-start-1 min-w-0">
+      <div bind:this={content} class="col-start-1 row-start-1 min-w-0 in-data-page-enter:opacity-0">
         {@render children()}
       </div>
 
