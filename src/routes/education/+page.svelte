@@ -115,6 +115,7 @@
             "mx-auto mt-auto -mb-wk-9 block w-11/12 overflow-hidden rounded-wk-md border border-wk-line wk-focus-ring",
             "transition duration-wk-settle ease-wk-calm motion-reduce:transition-none",
             "hover:-translate-y-wk-4 hover:rotate-0 focus-visible:-translate-y-wk-4 focus-visible:rotate-0",
+            "data-lifted:-translate-y-wk-4 data-lifted:rotate-0",
             index % 2 ? "rotate-2" : "-rotate-2"
           ]}
         >

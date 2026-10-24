@@ -20,13 +20,18 @@
    */
   const HOLD_MS = 100;
 
-  /** Grows the certificate out of `origin`, the thumbnail that was clicked, and darkens the page behind it. */
+  /**
+   * Grows the certificate out of `origin`, the thumbnail that was clicked, and darkens the page behind it.
+   * While it is out, `origin` carries `data-lifted`, so the page can hold it in its hover pose for the
+   * certificate to land on before it settles.
+   */
   export async function open(origin: HTMLElement, src: string, alt: string) {
     if (shown) return;
     shown = { src, alt, origin, keyboard: origin.matches(":focus-visible") };
     await tick();
     dialog!.showModal();
     origin.style.visibility = "hidden";
+    origin.dataset.lifted = "";
     // A close during the open cancels it.
     fly(false).catch(() => {});
   }
@@ -45,6 +50,7 @@
     for (const animation of running) animation.cancel();
     running = [];
     shown.origin.style.visibility = "";
+    delete shown.origin.dataset.lifted;
     // A focused thumbnail straightens and lifts, which would make it jump after a mouse close.
     if (shown.keyboard) shown.origin.focus({ preventScroll: true });
     else shown.origin.blur();
