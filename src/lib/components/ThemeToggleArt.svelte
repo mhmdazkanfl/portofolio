@@ -7,7 +7,11 @@
   const swap = "duration-wk-quick ease-wk-calm delay-125 motion-reduce:transition-none";
 </script>
 
-<span aria-hidden="true" class="relative isolate flex shrink-0 overflow-hidden rounded-wk-pill p-wk-1">
+<span
+  aria-hidden="true"
+  data-theme-switch
+  class="relative isolate flex shrink-0 overflow-hidden rounded-wk-pill p-wk-1"
+>
   <svg class="absolute inset-0 -z-10 size-full" viewBox="0 0 72 40" preserveAspectRatio="xMidYMid slice">
     <rect width="72" height="40" class="fill-wk-haze" />
     <rect

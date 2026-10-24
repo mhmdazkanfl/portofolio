@@ -19,7 +19,6 @@
 
 <button
   type="button"
-  data-theme-switch
   aria-label="Theme: {labels[theme.current]}. Switch to {labels[next].toLowerCase()}."
   onclick={() => theme.toggle()}
   class={[
