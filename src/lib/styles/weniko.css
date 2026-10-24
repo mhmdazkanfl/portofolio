@@ -219,15 +219,150 @@
   text-transform: uppercase;
 }
 
+/*
+ * A theme change eases the colour tokens themselves on <html>, and every element follows by
+ * inheritance. Transitioning each element's colour instead stalls in Chrome: a child that sets its
+ * own colour restarts its delayed transition every frame while its parent's colour is moving.
+ * Registering the tokens as colours is what lets them interpolate. The switch art keeps its own
+ * motion through the change.
+ */
+@property --color-wk-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-surface-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-surface-panel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-action {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-action-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-danger-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-scrim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-focus {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-wind {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-heat-0 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-heat-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-heat-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-heat-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-heat-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-ink-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-link-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-on-action {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-success {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --color-wk-danger {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-theme-shift] *:not([data-theme-switch], [data-theme-switch] *) {
+  :root[data-theme-shift] {
     transition-property:
-      background-color, border-color, outline-color, box-shadow, fill, stroke, color, text-decoration-color !important;
-    transition-duration: var(--wk-theme-shift) !important;
+      --color-wk-surface, --color-wk-surface-soft, --color-wk-surface-panel, --color-wk-action, --color-wk-action-hover,
+      --color-wk-danger-soft, --color-wk-scrim, --color-wk-line, --color-wk-line-strong, --color-wk-focus,
+      --color-wk-wind, --color-wk-heat-0, --color-wk-heat-1, --color-wk-heat-2, --color-wk-heat-3, --color-wk-heat-4,
+      --color-wk-ink, --color-wk-ink-muted, --color-wk-link, --color-wk-link-hover, --color-wk-on-action,
+      --color-wk-success, --color-wk-danger;
     transition-delay:
-      0ms, var(--wk-theme-shift-lines), var(--wk-theme-shift-lines), var(--wk-theme-shift-lines),
-      var(--wk-theme-shift-art), var(--wk-theme-shift-art), var(--wk-theme-shift-words), var(--wk-theme-shift-words) !important;
-    transition-timing-function: var(--ease-wk-calm) !important;
+      0ms, 0ms, 0ms, 0ms, 0ms, 0ms, 0ms, var(--wk-theme-shift-lines), var(--wk-theme-shift-lines),
+      var(--wk-theme-shift-lines), var(--wk-theme-shift-art), var(--wk-theme-shift-art), var(--wk-theme-shift-art),
+      var(--wk-theme-shift-art), var(--wk-theme-shift-art), var(--wk-theme-shift-art), var(--wk-theme-shift-words),
+      var(--wk-theme-shift-words), var(--wk-theme-shift-words), var(--wk-theme-shift-words),
+      var(--wk-theme-shift-words), var(--wk-theme-shift-words), var(--wk-theme-shift-words);
+    transition-duration: var(--wk-theme-shift);
+    transition-timing-function: var(--ease-wk-calm);
+  }
+
+  /* Hover transitions would chase the moving tokens and trail behind them. */
+  :root[data-theme-shift] *:not([data-theme-switch], [data-theme-switch] *) {
+    transition: none !important;
   }
 }
 
