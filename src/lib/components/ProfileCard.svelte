@@ -8,7 +8,14 @@
 
 <span class={["relative flex justify-end bg-wk-surface-soft p-wk-3", profile.banner ? "aspect-4/1" : "h-wk-7"]}>
   {#if profile.banner}
-    <img src={profile.banner} alt="" width="800" height="200" class="absolute inset-0 size-full object-cover" />
+    <img
+      src={profile.banner}
+      alt=""
+      width="800"
+      height="200"
+      loading="lazy"
+      class="absolute inset-0 size-full object-cover"
+    />
   {/if}
   <span class="relative h-fit rounded-wk-sm bg-wk-surface p-wk-1"><BrandLogo platform={profile.platform} /></span>
 </span>
@@ -18,6 +25,7 @@
     alt=""
     width="64"
     height="64"
+    loading="lazy"
     class="relative -mt-wk-6 size-wk-8 rounded-wk-pill object-cover ring-4 ring-wk-surface"
   />
   <span class="mt-wk-3 block wk-label">{profile.name}</span>
