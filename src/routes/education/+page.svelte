@@ -1,6 +1,7 @@
 <script lang="ts">
-  import bangkitCapstone from "#lib/assets/certificates/bangkit-capstone.jpg";
-  import bangkitDistinction from "#lib/assets/certificates/bangkit-distinction.jpg";
+  import type { Picture } from "@sveltejs/enhanced-img";
+  import bangkitCapstone from "#lib/assets/certificates/bangkit-capstone.jpg?w=1600&enhanced";
+  import bangkitDistinction from "#lib/assets/certificates/bangkit-distinction.jpg?w=1600&enhanced";
   import CertificateViewer from "#lib/components/CertificateViewer.svelte";
 
   type YearMonth = `${number}-${number}`;
@@ -14,7 +15,7 @@
     detail: string;
     track: string;
     issued: YearMonth;
-    certificate: { src: string; alt: string };
+    certificate: { src: Picture; alt: string };
   };
 
   let viewer = $state<CertificateViewer>();
@@ -23,7 +24,8 @@
   function view(event: MouseEvent & { currentTarget: HTMLAnchorElement }, certificate: Achievement["certificate"]) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    viewer?.open(event.currentTarget, certificate.src, certificate.alt);
+    // The file the thumbnail already loaded, in the format this browser picked, so the viewer opens from cache.
+    viewer?.open(event.currentTarget, event.currentTarget.querySelector("img")!.currentSrc, certificate.alt);
   }
 
   const monthYear = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -105,7 +107,7 @@
         <h3 class="mt-wk-5 text-wk-ink wk-h4">{achievement.title}</h3>
         <p class="mt-wk-2 mb-wk-7 text-wk-ink-muted wk-body">{achievement.detail}</p>
         <a
-          href={achievement.certificate.src}
+          href={achievement.certificate.src.img.src}
           target="_blank"
           rel="external noopener"
           onclick={(event) => view(event, achievement.certificate)}
@@ -117,7 +119,7 @@
           ]}
         >
           <span class="sr-only">View certificate: {achievement.title}</span>
-          <img
+          <enhanced:img
             src={achievement.certificate.src}
             alt={achievement.certificate.alt}
             width="1600"
