@@ -13,7 +13,7 @@ Visitors switch the whole site between light and dark with a sun-and-moon switch
 
 - Desktop: the switch at the bottom of the sidebar, labelled `Light` or `Dark`.
 - Tablet: the switch with no label at the right end of the top bar.
-- Phone: open the menu. The switch is under the links.
+- Phone: open the menu. The switch is under the links, and exists in the page only while the menu is open.
 
 ## Driving it with verify.sh
 
@@ -31,7 +31,7 @@ Preconditions:
 
 ## Gotchas
 
-- The colours ease through the change for about two seconds while `data-theme-shift` sits on `<html>`. Wait for it to go before you screenshot, or the picture is caught mid-blend.
+- The colours ease through the change for about 1.6 seconds while `data-theme-shift` sits on `<html>`. Wait for it to go before you screenshot, or the picture is caught mid-blend.
 - The saved theme stays in the session's `localStorage` across steps and viewport changes. Clear it at the start of any recipe that expects light.
 - Once a theme is saved, `set media` has no effect. Only `theme-first-visit` uses media, and only after a clear.
 - The tablet switch has no visible text. Find it by its accessible name, `Theme:`.
