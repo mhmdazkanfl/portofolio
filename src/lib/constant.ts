@@ -1,9 +1,10 @@
-import facebookAvatar from "#lib/assets/avatars/facebook.jpg";
-import githubAvatar from "#lib/assets/avatars/github.jpg";
-import instagramAvatar from "#lib/assets/avatars/instagram.jpg";
-import linkedinAvatar from "#lib/assets/avatars/linkedin.jpg";
-import threadsAvatar from "#lib/assets/avatars/threads.jpg";
-import linkedinBanner from "#lib/assets/banners/linkedin.jpg";
+import type { Picture } from "@sveltejs/enhanced-img";
+import facebookAvatar from "#lib/assets/avatars/facebook.jpg?w=128&enhanced";
+import githubAvatar from "#lib/assets/avatars/github.jpg?w=128&enhanced";
+import instagramAvatar from "#lib/assets/avatars/instagram.jpg?w=128&enhanced";
+import linkedinAvatar from "#lib/assets/avatars/linkedin.jpg?w=128&enhanced";
+import threadsAvatar from "#lib/assets/avatars/threads.jpg?w=128&enhanced";
+import linkedinBanner from "#lib/assets/banners/linkedin.jpg?w=640&enhanced";
 
 export const SITE_NAME = "mhmdazkanfl";
 
@@ -34,9 +35,10 @@ export type ElsewhereProfile = {
   platform: Platform;
   href: string;
   label: string;
-  avatar: string;
+  /** Shown 64px wide, so it is served at 128px for sharp screens. */
+  avatar: Picture;
   /** A 4:1 cover image. Without one the card shows a plain band. */
-  banner?: string;
+  banner?: Picture;
   name: string;
   handle: string;
   bio?: string;
