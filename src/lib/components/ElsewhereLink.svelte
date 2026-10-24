@@ -12,7 +12,8 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   /** Waits one settle beat on hover, so sweeping the pointer across the row doesn't flash every card. */
-  function showSoon() {
+  function showSoon(event: PointerEvent) {
+    if (event.pointerType === "touch") return;
     clearTimeout(timer);
     timer = setTimeout(() => (open = true), tokenMs("--wk-settle"));
   }
@@ -46,7 +47,7 @@
     target="_blank"
     rel="me external noopener noreferrer"
     aria-describedby={cardId}
-    onfocus={() => (open = true)}
+    onfocus={(event) => event.currentTarget.matches(":focus-visible") && (open = true)}
     onblur={hide}
     class="inline-flex min-h-12 items-center gap-wk-3 rounded-wk-md bg-wk-surface-soft px-wk-5 text-wk-ink wk-focus-ring wk-transition-colors wk-label hover:bg-wk-surface-panel"
   >
