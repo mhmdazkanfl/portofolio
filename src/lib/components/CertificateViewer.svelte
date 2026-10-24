@@ -13,6 +13,13 @@
   let closing = false;
   let running: Animation[] = [];
 
+  /**
+   * How long the image keeps the thumbnail's pose after a close lands. The dialog closes inside this
+   * tail, while the image's animation still runs: Chromium can paint a `clip-path` animation unclipped
+   * for one frame as it finishes.
+   */
+  const HOLD_MS = 100;
+
   /** Grows the certificate out of `origin`, the thumbnail that was clicked, and darkens the page behind it. */
   export async function open(origin: HTMLElement, src: string, alt: string) {
     if (shown) return;
@@ -20,7 +27,8 @@
     await tick();
     dialog!.showModal();
     origin.style.visibility = "hidden";
-    await fly(false);
+    // A close during the open cancels it.
+    fly(false).catch(() => {});
   }
 
   async function close() {
@@ -47,6 +55,9 @@
   /** Moves the image between the thumbnail's spot, tilt, and size and its centred place in the dialog. */
   async function fly(back: boolean) {
     const { origin } = shown!;
+    // How far the open got, so a close during it turns around there. The image is measured at rest.
+    const elapsed = Number(running[0]?.currentTime ?? 0);
+    for (const animation of running) animation.cancel();
     const styles = getComputedStyle(document.documentElement);
     const from = origin.getBoundingClientRect();
     const to = image!.getBoundingClientRect();
@@ -61,29 +72,31 @@
     const rem = parseFloat(styles.fontSize);
     const startRadius = (parseFloat(styles.getPropertyValue("--radius-wk-md")) * rem) / scale;
     const endRadius = parseFloat(styles.getPropertyValue("--radius-wk-lg")) * rem;
-    const timing: KeyframeAnimationOptions = {
-      duration: prefersReducedMotion.current ? 0 : tokenMs("--wk-morph", styles),
-      easing: styles.getPropertyValue("--ease-wk-calm").trim(),
-      direction: back ? "reverse" : "normal",
-      fill: "both"
+    const duration = prefersReducedMotion.current ? 0 : tokenMs("--wk-morph", styles);
+    const easing = styles.getPropertyValue("--ease-wk-calm").trim();
+    const timing: KeyframeAnimationOptions = { duration, easing, direction: back ? "reverse" : "normal", fill: "both" };
+    const thumbnail = {
+      transform: `translate(${dx}px, ${dy}px) rotate(${tilt}deg) scale(${scale})`,
+      clipPath: `inset(0 0 ${tucked * 100}% 0 round ${startRadius}px)`
     };
+    const centred = { transform: "none", clipPath: `inset(0 0 0% 0 round ${endRadius}px)` };
+    const hold = back && duration ? HOLD_MS : 0;
+    // Played in reverse, the held first keyframe becomes the tail after the image lands.
+    const flight = hold
+      ? image!.animate([thumbnail, { ...thumbnail, offset: hold / (duration + hold), easing }, centred], {
+          ...timing,
+          duration: duration + hold,
+          easing: "linear"
+        })
+      : image!.animate([thumbnail, centred], timing);
     const fade = [{ opacity: 0 }, { opacity: 1 }];
-    for (const animation of running) animation.cancel();
-    running = [
-      image!.animate(
-        [
-          {
-            transform: `translate(${dx}px, ${dy}px) rotate(${tilt}deg) scale(${scale})`,
-            clipPath: `inset(0 0 ${tucked * 100}% 0 round ${startRadius}px)`
-          },
-          { transform: "none", clipPath: `inset(0 0 0% 0 round ${endRadius}px)` }
-        ],
-        timing
-      ),
+    const fades = [
       dialog!.animate(fade, { ...timing, pseudoElement: "::backdrop" }),
       closeButton!.animate(fade, timing)
     ];
-    await Promise.all(running.map((animation) => animation.finished));
+    running = [flight, ...fades];
+    if (back) for (const animation of running) animation.currentTime = duration - elapsed;
+    await Promise.all(fades.map((animation) => animation.finished));
   }
 </script>
 
