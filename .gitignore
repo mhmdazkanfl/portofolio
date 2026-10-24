@@ -22,5 +22,5 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Verification runs (see .agents/skills/verify-portofolio)
+# Verification runs (see .claude/skills/verify-portofolio)
 /.verify/
