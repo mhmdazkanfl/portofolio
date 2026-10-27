@@ -11,4 +11,7 @@ bun.lockb
 # Agent skills (installed by the skills CLI and tracked by hash in skills-lock.json)
 /.agents/
 /.claude/
+/.opencode/pstack/
+/.opencode/plugins/
+/.opencode/.pstack-install.json
 skills-lock.json

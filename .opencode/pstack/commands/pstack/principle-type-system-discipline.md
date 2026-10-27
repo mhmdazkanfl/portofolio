@@ -1,0 +1,7 @@
+---
+description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+---
+
+Use the `skill` tool with id `principle-type-system-discipline` to load the pstack skill, then follow it.
+
+$ARGUMENTS

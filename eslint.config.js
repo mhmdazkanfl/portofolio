@@ -12,7 +12,9 @@ const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
   // Vendored agent tooling (pstack skills and scripts), not site code.
-  { ignores: [".claude/"] },
+  {
+    ignores: [".claude/", ".agents/skills/verify-portofolio/", ".opencode/pstack/", ".opencode/plugins/"]
+  },
   js.configs.recommended,
   ts.configs.recommended,
   svelte.configs.recommended,
