@@ -33,9 +33,9 @@
       location: "Jakarta, Indonesia",
       logo: primaKurniaDarma,
       responsibilities: [
-        "Develop a client-facing web application for booking occupational health and safety, or OHS, inspection and testing services. Implement frontend features and interfaces.",
-        "Maintain and improve Nakersolution.id, an internal Android application that technical experts use for OHS inspection and testing workflows.",
-        "Build and manage CI/CD pipelines for web and Android applications. Automate builds, deployments, and application publishing."
+        "Build the frontend of a client-facing web app for booking occupational health and safety, or OHS, inspections and testing.",
+        "Maintain and improve Nakersolution.id, the internal Android app technical experts use for OHS inspections and testing.",
+        "Automate web and Android builds, deployments, and publishing through CI/CD pipelines."
       ]
     },
     {
@@ -49,10 +49,10 @@
       location: "Bandar Lampung, Indonesia",
       logo: cced,
       responsibilities: [
-        "Designed, developed, and maintained backend services for a talent assessment platform used by 10,000+ students as the sole backend owner.",
-        "Built and managed end-to-end CI/CD pipelines for frontend and backend applications independently. Automated builds and deployments.",
-        "Collaborated with the frontend team to integrate backend APIs and connect frontend and backend systems.",
-        "Owned and maintained VPS infrastructure and production environments. Oversaw deployments, security, reliability, and availability."
+        "Designed, built, and maintained services as sole backend owner for a talent assessment platform used by 10,000+ students.",
+        "Built and managed CI/CD pipelines independently for frontend and backend builds and deployments.",
+        "Collaborated with the frontend team to connect the app to backend APIs.",
+        "Managed VPS and production infrastructure, including deployments, security, reliability, and availability."
       ]
     },
     {
@@ -66,9 +66,9 @@
       location: "Jakarta, Indonesia",
       logo: primaKurniaDarma,
       responsibilities: [
-        "Designed and developed Nakersolution.id independently as an end-to-end Android application for OHS inspection and testing workflows. Designed the UI, managed local databases, and integrated APIs.",
-        "Integrated a retrieval-augmented generation, or RAG, AI system that the AI team developed to automate inspection conclusions and recommendations.",
-        "Collaborated directly with technical experts during field inspections and testing to understand operational workflows. Aligned the application with real-world requirements."
+        "Designed and built the entire Nakersolution.id Android app independently for OHS inspections and testing, including its UI, local databases, and API integration.",
+        "Integrated the AI team's retrieval-augmented generation, or RAG, system to automate inspection conclusions and recommendations.",
+        "Collaborated directly with technical experts during field inspections and testing to adapt the app to their workflows."
       ]
     }
   ];
