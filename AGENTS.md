@@ -2,7 +2,7 @@
 
 ## Svelte
 
-Before writing, editing, or reviewing Svelte or SvelteKit code (`.svelte` components, `.svelte.ts`/`.svelte.js` modules, files under `src/routes`), load the `svelte-core-bestpractices` and `svelte-code-writer` skills.
+Delegate writing, editing, and reviewing Svelte or SvelteKit code (`.svelte` components, `.svelte.ts`/`.svelte.js` modules, files under `src/routes`) to the `svelte-file-editor` subagent.
 
 ## Design system
 
