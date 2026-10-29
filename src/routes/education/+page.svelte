@@ -76,19 +76,15 @@
 </script>
 
 <h1 class="wk-h1">Education</h1>
-<div class="mt-wk-7 flex flex-col gap-wk-5 sm:flex-row sm:items-center sm:justify-between">
-  <div>
-    <p class="flex flex-wrap items-baseline gap-x-wk-3 gap-y-wk-1">
-      <span class="text-wk-ink wk-h3">{education.university}</span>
-      <span class="text-wk-ink-muted wk-small">{education.location}</span>
-    </p>
-    <p class="mt-wk-2 text-wk-ink wk-body">{education.degree} of {education.major}</p>
-    <p class="mt-wk-1 text-wk-ink-muted wk-body">GPA {education.gpa}, {education.honors}</p>
-  </div>
-  <p class="text-wk-ink-muted wk-small sm:shrink-0 sm:text-right">
+<div class="mt-wk-7">
+  <h2 class="text-wk-ink wk-h3">{education.university}</h2>
+  <p class="mt-wk-2 text-wk-ink wk-body">{education.degree} of {education.major}</p>
+  <p class="mt-wk-1 text-wk-ink-muted wk-small">
     <time datetime={education.start} class="whitespace-nowrap">{formatMonth(education.start)}</time> to
     <time datetime={education.end} class="whitespace-nowrap">{formatMonth(education.end)}</time>
   </p>
+  <p class="mt-wk-2 text-wk-ink wk-body">GPA {education.gpa}, {education.honors}</p>
+  <p class="mt-wk-1 text-wk-ink-muted wk-small">{education.location}</p>
 </div>
 
 <section aria-labelledby="achievements-heading" class="mt-wk-8">
