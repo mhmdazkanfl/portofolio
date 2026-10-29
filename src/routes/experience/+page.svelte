@@ -87,13 +87,13 @@
   {#each experiences as experience (experience.id)}
     <li class="min-w-0">
       <article class="rounded-wk-md bg-wk-surface-soft p-wk-5 md:p-wk-6">
-        <header class="flex items-start gap-wk-5">
+        <header class="flex flex-col items-start gap-wk-5 md:flex-row">
           <span class="size-wk-8 shrink-0">
             <enhanced:img src={experience.logo} alt="" class="size-full object-contain" />
           </span>
           <div class="min-w-0 wrap-anywhere">
-            <h2 class="text-wk-ink wk-h4">{experience.employer}</h2>
-            <p class="mt-wk-2 text-wk-ink wk-body">{experience.roles}</p>
+            <h2 class="text-wk-ink wk-h4">{experience.roles}</h2>
+            <p class="mt-wk-2 text-wk-ink wk-body">{experience.employer}</p>
             <p class="mt-wk-3 text-wk-ink-muted wk-small">
               <time datetime={experience.start.iso}>{experience.start.label}</time>
               to
@@ -103,8 +103,12 @@
                 present
               {/if}
             </p>
-            <p class="mt-wk-2 text-wk-ink-muted wk-small">
-              {experience.engagement} · {experience.arrangement} · {experience.location}
+            <p class="mt-wk-2 flex flex-col gap-wk-1 text-wk-ink-muted wk-small md:flex-row md:flex-wrap md:gap-x-wk-3">
+              <span class="flex flex-wrap gap-x-wk-2">
+                <span>{experience.engagement}</span>
+                <span class="whitespace-nowrap"><span aria-hidden="true">·</span> {experience.arrangement}</span>
+              </span>
+              <span><span class="mr-wk-2 hidden md:inline" aria-hidden="true">·</span>{experience.location}</span>
             </p>
           </div>
         </header>
@@ -112,7 +116,7 @@
         <div class="mt-wk-4 md:ml-wk-8 md:pl-wk-5">
           <button
             type="button"
-            class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-wk-3 rounded-wk-md px-wk-3 py-wk-3 text-left text-wk-link wk-focus-ring wk-transition-colors wk-label hover:bg-wk-surface-panel hover:text-wk-link-hover active:bg-wk-surface-panel active:transition-none"
+            class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-wk-3 rounded-wk-md px-wk-3 py-wk-3 text-left text-wk-link wk-focus-ring wk-transition-colors wk-label hover:bg-wk-surface-panel hover:text-wk-ink active:bg-wk-surface-panel active:text-wk-ink active:transition-none"
             aria-expanded={!!expanded[experience.id]}
             aria-controls={`responsibilities-${experience.id}`}
             onclick={() => (expanded[experience.id] = !expanded[experience.id])}
