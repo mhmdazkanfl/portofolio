@@ -12,8 +12,7 @@
     highlight: string;
     outOf: string;
     title: string;
-    detail: string;
-    track: string;
+    detail: string | { before: string; label: string; href: string; after: string };
     issued: YearMonth;
     certificate: { src: Picture; alt: string };
   };
@@ -51,8 +50,7 @@
       highlight: "Top 10%",
       outOf: "of 1,164 participants",
       title: "Graduated with distinction",
-      detail: "I finished the Mobile Development path with distinction.",
-      track: "Mobile Development",
+      detail: "I scored 99/100 in all six technical courses and 95/100 on the capstone.",
       issued: "2025-01",
       certificate: {
         src: bangkitDistinction,
@@ -64,8 +62,12 @@
       highlight: "Top 50",
       outOf: "of 644 projects",
       title: "Best product-based capstone",
-      detail: "Our capstone was picked as one of the best on the product track.",
-      track: "Product track",
+      detail: {
+        before: "Our capstone, ",
+        label: "Mindcraft",
+        href: "https://github.com/The-Petot/Mindcraft",
+        after: ", turns learning materials into AI-generated quizzes."
+      },
       issued: "2025-01",
       certificate: {
         src: bangkitCapstone,
@@ -88,20 +90,37 @@
 </div>
 
 <section aria-labelledby="achievements-heading" class="mt-wk-8">
-  <h2 id="achievements-heading" class="wk-h3">Achievements</h2>
-  <p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body">
-    I earned both during Bangkit Academy 2024 Batch 2, a Google-led academy I joined while at university.
-  </p>
+  <div class="grid gap-wk-4 md:grid-cols-[1fr_2fr] md:items-start">
+    <h2 id="achievements-heading" class="wk-h3">Achievements</h2>
+    <p class="max-w-wk-measure text-wk-ink wk-body">
+      I earned both during Bangkit Academy 2024 Batch 2, a Google-led academy I joined while at university.
+    </p>
+  </div>
   <ul class="mt-wk-5 grid gap-wk-5 md:grid-cols-2">
     {#each achievements as achievement, index (achievement.id)}
       <li class="flex flex-col overflow-hidden rounded-wk-lg bg-wk-surface-soft px-wk-6 pt-wk-6">
-        <p class="wk-eyebrow text-wk-ink-muted">
-          {achievement.track} · <time datetime={achievement.issued}>{formatMonth(achievement.issued)}</time>
+        <div>
+          <p class="wk-display text-wk-ink">{achievement.highlight}</p>
+          <p class="text-wk-ink-muted wk-body">{achievement.outOf}</p>
+        </div>
+        <div class="mt-wk-5 flex-1">
+          <h3 class="text-wk-ink wk-h4">{achievement.title}</h3>
+          <p class="mt-wk-2 text-wk-ink wk-body">
+            {#if typeof achievement.detail === "string"}
+              {achievement.detail}
+            {:else}
+              {achievement.detail.before}<a
+                href={achievement.detail.href}
+                rel="external"
+                class="text-wk-link underline underline-offset-2 wk-focus-ring wk-transition-colors hover:text-wk-link-hover"
+                >{achievement.detail.label}</a
+              >{achievement.detail.after}
+            {/if}
+          </p>
+        </div>
+        <p class="mt-wk-5 mb-wk-7 text-wk-ink-muted wk-small">
+          <time datetime={achievement.issued}>{formatMonth(achievement.issued)}</time>
         </p>
-        <p class="mt-wk-5 wk-display text-wk-ink">{achievement.highlight}</p>
-        <p class="text-wk-ink-muted wk-small">{achievement.outOf}</p>
-        <h3 class="mt-wk-5 text-wk-ink wk-h4">{achievement.title}</h3>
-        <p class="mt-wk-2 mb-wk-7 text-wk-ink-muted wk-body">{achievement.detail}</p>
         <a
           href={achievement.certificate.src.img.src}
           target="_blank"
