@@ -103,13 +103,20 @@
                 present
               {/if}
             </p>
-            <p class="mt-wk-2 flex flex-col gap-wk-1 text-wk-ink-muted wk-small md:flex-row md:flex-wrap md:gap-x-wk-3">
-              <span class="flex flex-wrap gap-x-wk-2">
-                <span>{experience.engagement}</span>
-                <span class="whitespace-nowrap"><span aria-hidden="true">·</span> {experience.arrangement}</span>
-              </span>
-              <span><span class="mr-wk-2 hidden md:inline" aria-hidden="true">·</span>{experience.location}</span>
-            </p>
+            <dl class="mt-wk-4 grid grid-cols-2 gap-x-wk-5 gap-y-wk-3 md:flex md:flex-wrap">
+              <div>
+                <dt class="text-wk-ink-muted wk-small">Engagement</dt>
+                <dd class="text-wk-ink wk-small">{experience.engagement}</dd>
+              </div>
+              <div>
+                <dt class="text-wk-ink-muted wk-small">Work style</dt>
+                <dd class="text-wk-ink wk-small">{experience.arrangement}</dd>
+              </div>
+              <div class="col-span-2">
+                <dt class="text-wk-ink-muted wk-small">Location</dt>
+                <dd class="text-wk-ink wk-small">{experience.location}</dd>
+              </div>
+            </dl>
           </div>
         </header>
 
