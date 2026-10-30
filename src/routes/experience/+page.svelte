@@ -40,7 +40,7 @@
     },
     {
       id: "cced-internship-2025",
-      employer: "Academic Support Unit (UPA) Center for Career and Entrepreneurship Development",
+      employer: "Academic Support Unit (UPA) Center for Career and Entrepreneurship Development University of Lampung",
       roles: "Backend developer, DevOps engineer, and infrastructure engineer",
       start: { iso: "2025-09", label: "September 2025" },
       end: { iso: "2026-04", label: "April 2026" },
