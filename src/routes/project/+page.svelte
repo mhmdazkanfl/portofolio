@@ -157,7 +157,7 @@
         aria-describedby={`project-${project.id}-new-tab`}
         class="group flex h-full min-w-0 flex-col overflow-hidden rounded-wk-md bg-wk-surface-soft text-wk-ink wk-focus-ring wk-transition-colors hover:bg-wk-surface-panel"
       >
-        <div class="relative">
+        <div class="relative aspect-video shrink-0">
           <img
             src={project.thumbnail.src}
             alt={project.thumbnail.alt}
@@ -165,7 +165,7 @@
             height={project.thumbnail.height}
             loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
-            class="block h-auto w-full"
+            class="absolute inset-0 block h-full w-full object-cover"
           />
           <p class="absolute top-wk-3 right-wk-3 rounded-wk-sm bg-wk-surface px-wk-3 py-wk-1 text-wk-ink wk-small">
             {project.category === "personal" ? "Personal" : "Work"}
