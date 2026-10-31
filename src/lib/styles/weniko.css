@@ -82,14 +82,6 @@
   --color-wk-switch-leaf-light: #9cc66b;
   --color-wk-switch-trunk: #8a5d3f;
 
-  /* Third-party brand colours, only for their logos in the elsewhere links. */
-  --color-wk-brand-facebook: #0866ff;
-  --color-wk-brand-linkedin: #0a66c2;
-  --color-wk-brand-instagram-yellow: #ffd600;
-  --color-wk-brand-instagram-orange: #ff7a00;
-  --color-wk-brand-instagram-pink: #ff0069;
-  --color-wk-brand-instagram-purple: #d300c5;
-  --color-wk-brand-instagram-violet: #7638fa;
   --spacing-wk-icon: 1.25rem;
   --spacing-wk-hairline: 0.125rem;
   --radius-wk-cell: 0.125rem;
