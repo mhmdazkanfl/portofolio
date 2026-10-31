@@ -11,13 +11,12 @@
   import jetpackComposeIcon from "#lib/assets/icons/technologies/jetpack-compose.svg";
   import googleCloudSqlIcon from "#lib/assets/icons/technologies/google-cloud-sql.svg";
   import nextjsDarkIcon from "#lib/assets/icons/technologies/nextjs-dark.svg";
-  import elysiaDarkIcon from "#lib/assets/icons/technologies/elysia-dark.svg";
 
   const technologyIcons = {
     TypeScript: typescriptIcon,
     "Next.js": { light: nextjsIcon, dark: nextjsDarkIcon },
     React: reactIcon,
-    Elysia: { light: elysiaIcon, dark: elysiaDarkIcon },
+    Elysia: elysiaIcon,
     "Drizzle ORM": drizzleIcon,
     PostgreSQL: postgresqlIcon,
     Redis: redisIcon,
