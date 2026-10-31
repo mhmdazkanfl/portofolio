@@ -1,6 +1,6 @@
 ---
 name: verify-portofolio
-description: Launch the mhmdazkanfl portfolio site (SvelteKit + Vite) on its own port and drive it in a real headless browser with agent-browser to prove a UI change works, the way a visitor uses it. Use after changing anything under src/, to check navigation, page transitions, the theme switch, the mobile menu, the home page, or the certificate viewer, or when asked to verify, screenshot, or demo the site.
+description: Launch the mhmdazkanfl portfolio site (SvelteKit + Vite) on its own port and drive it in a real headless browser with agent-browser to prove a UI change works, the way a visitor uses it. Use after changing anything under src/, to check navigation, page transitions, the theme switch, the mobile menu, the home page, certificates, experience disclosures, or project filters, or when asked to verify, screenshot, or demo the site.
 ---
 
 # Verify the portfolio site
@@ -10,10 +10,12 @@ The site is a four-page SvelteKit app: About me (`/`), Education, Experience, Pr
 Everything goes through `verify.sh` in this folder. It starts a Vite dev server that it owns and drives it through an agent-browser session that it owns. From the repo root:
 
 ```bash
-V=.claude/skills/verify-portofolio/verify.sh
+V=.agents/skills/verify-portofolio/verify.sh
 ```
 
 ## Launch
+
+OpenCode discovers this project-local skill from `.agents/skills/`; load it with `skill` using `id: "verify-portofolio"` or mention `@verify-portofolio`. Run the commands below with OpenCode's `shell` tool. The browser harness is the local `agent-browser` CLI, not a Claude-specific browser tool or MCP server.
 
 ```bash
 $V launch
@@ -31,7 +33,7 @@ This runs `bun install` if `node_modules` is missing, then `bun run dev` on `127
 $V doctor
 ```
 
-This is read-only. It checks that the server process is alive, that our process group holds the port, and that `/` renders the site. Once the browser session is open, it also checks that the session's tab is on our URL and that no page error is waiting unreported. It prints the commit the server launched at, whether the tree has changes, and the evidence folder. Run it first whenever a command fails or a page looks wrong.
+This is read-only. It checks that the server process is alive, that our process group holds the port, and that `/` renders the site. Once the browser session is open, it also checks that the session's tab is on our URL and that no page error is waiting unreported. It prints the commit the server launched at, whether the tree has changes, and the evidence folder. Run it before the first drive, on each fresh init-script session, and whenever a command fails or a page looks wrong. If the process is healthy but the UI is stuck, return to a known page with `$V open /` before continuing.
 
 - A server `FAIL` means `$V stop` then `$V launch`.
 - A tab `FAIL` means the session wandered off, for example to a new tab or `about:blank`. Run `$V open /`.
@@ -68,7 +70,7 @@ Stable handles. Prefer these to refs or CSS:
 
 Wait on state, never a fixed sleep. `$V browser wait --fn '<js>'` takes any JS condition, for example `location.pathname === "/education"`. After a nav click, also wait for `document.getAnimations().length === 0` before the next click, because a click made while the page glides in can be lost. The certificate viewer is the exception: its animations stay listed while it is open, so `education.md` waits for them to finish instead.
 
-The DOM holds two copies of the nav and the theme switch (top bar and sidebar), and the layout's CSS hides one. `snapshot -i` and `find role` see only the visible copy. A raw `document.querySelectorAll` sees both.
+The DOM holds hidden sidebar and top-bar controls as well as the visible layout's controls. Opening the phone menu adds a third nav and theme switch; when it is closed, phone visitors have no visible nav or theme switch. `snapshot -i` and `find role` see only visible controls. A raw `document.querySelectorAll` also sees hidden copies.
 
 The feature map in `features/` holds the recipe for each feature. Read `features/README.md` first.
 

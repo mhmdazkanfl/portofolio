@@ -4,7 +4,7 @@ This folder is the maintained source for verifying what visitors see on the port
 
 ## Baseline preconditions
 
-- `$V` is `.claude/skills/verify-portofolio/verify.sh`, run from the repo root.
+- `$V` is `.agents/skills/verify-portofolio/verify.sh`, run from the repo root.
 - `$V launch` started the site at `http://127.0.0.1:4317` (or your `VERIFY_PORT`), and `$V doctor` prints no `FAIL`.
 - The browser is at the baseline from `SKILL.md`: viewport `1280 800`, media `light`, `localStorage` cleared, on `/`.
 - Never drive an instance this run did not start, such as the user's own dev server on `5173`.
@@ -47,4 +47,6 @@ Keep implementation details out of the map. Name only visitor paths, stable hand
 - [Phone menu](./phone-menu.md) covers opening and closing the menu and the nav and theme switch inside it.
 - [Home page](./home.md) covers the brand link, the sky hero and its clock, the intro and email link, and the profile links with their hover cards.
 - [Education](./education.md) covers the degree, the achievement cards, and the certificate viewer.
+- [Experience](./experience.md) covers the employment cards and independent responsibility disclosures.
+- [Project](./project.md) covers project cards, search, category filters, and empty-state recovery.
 - [Weather chart](./weather-chart.md) covers the faint chart drifting behind every page.
