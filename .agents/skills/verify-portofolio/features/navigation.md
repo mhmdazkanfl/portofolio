@@ -7,7 +7,7 @@ Visitors move between the four pages, About me, Education, Experience, and Proje
 - `nav-desktop` moves between pages from the sidebar nav.
 - `nav-tablet` moves between pages from the pill row in the top bar.
 - `nav-phone` moves between pages from the phone menu (see `phone-menu.md`).
-- `nav-active` puts `aria-current="page"` on exactly one visible link, the page being visited.
+- `nav-active` puts `aria-current="page"` on exactly one visible link while the nav is visible, including when the phone menu is open.
 - `nav-client` moves without a full page reload.
 - `nav-title` sets the title `<Page> · mhmdazkanfl` on every page, `About me · mhmdazkanfl` on `/`.
 - `nav-brand` goes back to `/` from the brand link.

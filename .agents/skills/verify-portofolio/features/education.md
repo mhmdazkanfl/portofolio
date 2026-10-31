@@ -31,7 +31,7 @@ DONE='document.getAnimations().every((a) => a.playState === "finished")'
 ```
 
 - **Page.** Run `$V browser eval 'document.querySelector("main").innerText'`. It shows the degree lines and both cards. `snapshot -i` lists two `View certificate:` links.
-- **New-tab fallback.** Run `$V browser eval '[...document.querySelectorAll("main ul a")].map(a => a.target)'`. It prints `["_blank","_blank"]`, so a modified click opens the image in a new tab.
+- **New-tab fallback.** Run `$V browser eval '[...document.querySelectorAll("main ul a[target=\"_blank\"]")].map(a => a.target)'`. It prints `["_blank","_blank"]` for the two certificates. The Mindcraft link is not a certificate and is excluded. Check modified-click behavior separately when that interaction changes.
 - **Open.** Run `$V browser find role link click --name "View certificate: Graduated"` and `$V browser wait --fn "$OPEN && $DONE"`. `snapshot -i` shows only `button "Close"`, because the dialog is modal. Screenshot it.
 - **Close with the button.** Run `$V browser find role button click --name "Close"` and `$V browser wait --fn "!$OPEN"`.
 - **Close with Escape.** Open again, then `$V browser press Escape` and the same wait.
