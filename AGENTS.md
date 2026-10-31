@@ -1,8 +1,8 @@
 # AGENTS.md
 
-## Svelte
+## Svelte and SvelteKit
 
-Delegate writing, editing, and reviewing Svelte or SvelteKit code (`.svelte` components, `.svelte.ts`/`.svelte.js` modules, files under `src/routes`) to the `svelte-file-editor` subagent.
+Always load `svelte-code-writer` and `svelte-core-bestpractices` before writing, editing, analyzing, and reviewing Svelte or SvelteKit code (`.svelte` components or `.svelte.ts`/`.svelte.js` modules).
 
 ## Design system
 
