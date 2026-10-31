@@ -161,13 +161,6 @@
   </div>
 </div>
 
-<p role="status" aria-live="polite" aria-atomic="true" class="mt-wk-4 text-wk-ink-muted wk-small">
-  {visibleProjects.length} of {projects.length}
-  {projects.length === 1 ? "project" : "projects"}{category
-    ? ` · ${category === "personal" ? "Personal" : "Work"}`
-    : " · All categories"}.
-</p>
-
 <div class="mt-wk-5 grid grid-cols-1 gap-wk-6 @4xl:grid-cols-2">
   {#each visibleProjects as project, index (project.id)}
     <article class="h-full min-w-0" aria-labelledby={`project-${project.id}`}>
