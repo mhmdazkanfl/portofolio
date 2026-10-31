@@ -16,11 +16,12 @@
     href={resolve("/education")}
     class="rounded-wk-sm text-wk-link underline underline-offset-4 wk-focus-ring wk-transition-colors hover:text-wk-link-hover"
     >University of Lampung</a
-  >. I build apps for
-  <span class="text-wk-ink">Android, the web, Windows, and Linux</span>, and on the web I work on both the frontend and
-  the backend. I care a lot about <span class="text-wk-ink">performance</span>. Outside of work, I like
+  >. I work across
+  <span class="text-wk-ink">frontend, backend, Android, DevOps, and infrastructure engineer</span>. I care deeply about
+  <span class="text-wk-ink">performance and code quality</span>. Outside of work, I like
   <span class="text-wk-ink">reverse engineering</span>, tinkering with <span class="text-wk-ink">electronics</span>, and
-  <span class="text-wk-ink">reading</span>. I pick up new tools quickly and I'm always looking to learn more.
+  <span class="text-wk-ink">reading</span>. I like exploring new technologies and trying new things, and I'm used to
+  learning independently to improve my technical skills.
 </p>
 <p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body-italic">Design is the part I'm still working on.</p>
 <p class="mt-wk-4 max-w-wk-measure text-wk-ink-muted wk-body">
