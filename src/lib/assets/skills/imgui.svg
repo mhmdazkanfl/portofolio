@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="skill-icon" viewBox="0 0 512 512" width="512" height="512" aria-label="Dear ImGui">
+  <style>
+    .s{stroke:#14171c}@media (prefers-color-scheme:dark){.s{stroke:#e8ecf2}}
+  </style>
+  <path fill="none" stroke-width="12" d="M112 378H96a18 18 0 0 1-18-18V152a18 18 0 0 1 18-18h16" class="s" opacity=".3"/>
+  <path fill="none" stroke-width="12" d="M168 378h-16a18 18 0 0 1-18-18V152a18 18 0 0 1 18-18h16" class="s" opacity=".6"/>
+  <path fill-rule="evenodd" d="M208 128h208a24 24 0 0 1 24 24v208a24 24 0 0 1-24 24H208a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24m56 48h96v32h-32v96h32v32h-96v-32h32v-96h-32Z" style="fill:#2f7deb"/>
+</svg>

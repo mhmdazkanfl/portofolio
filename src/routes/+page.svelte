@@ -1,8 +1,87 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
+  import javascript from "#lib/assets/skills/javascript.svg?no-inline";
+  import typescript from "#lib/assets/skills/typescript.svg?no-inline";
+  import csharp from "#lib/assets/skills/csharp.svg?no-inline";
+  import c from "#lib/assets/skills/c.svg?no-inline";
+  import cplusplus from "#lib/assets/skills/cplusplus.svg?no-inline";
+  import kotlin from "#lib/assets/skills/kotlin.svg?no-inline";
+  import lua from "#lib/assets/skills/lua.svg?no-inline";
+  import java from "#lib/assets/skills/java-original.svg?no-inline";
+  import python from "#lib/assets/skills/python.svg?no-inline";
+  import sql from "#lib/assets/skills/sql.svg?no-inline";
+  import assembly from "#lib/assets/skills/assembly.svg?no-inline";
+  import react from "#lib/assets/skills/react.svg?no-inline";
+  import nextjs from "#lib/assets/skills/nextdotjs.svg?no-inline";
+  import svelte from "#lib/assets/skills/svelte.svg?no-inline";
+  import express from "#lib/assets/skills/express.svg?no-inline";
+  import elysia from "#lib/assets/skills/elysiajs.svg?no-inline";
+  import imgui from "#lib/assets/skills/imgui.svg?no-inline";
+  import jetpackCompose from "#lib/assets/skills/jetpackcompose.svg?no-inline";
+  import hono from "#lib/assets/skills/hono.svg?no-inline";
+  import googleCloud from "#lib/assets/skills/googlecloud.svg?no-inline";
+  import azure from "#lib/assets/skills/azure.svg?no-inline";
+  import cloudflare from "#lib/assets/skills/cloudflare.svg?no-inline";
+  import vercel from "#lib/assets/skills/vercel.svg?no-inline";
+  import vps from "#lib/assets/skills/vps.svg?no-inline";
+  import postgresql from "#lib/assets/skills/postgresql.svg?no-inline";
+  import sqlite from "#lib/assets/skills/sqlite.svg?no-inline";
+  import redis from "#lib/assets/skills/redis.svg?no-inline";
+  import objectStorage from "#lib/assets/skills/object-storage.svg?no-inline";
   import ElsewhereLink from "#lib/components/ElsewhereLink.svelte";
   import SkyHero from "#lib/components/SkyHero.svelte";
   import { ELSEWHERE_PROFILES, EMAIL } from "#lib/constant.ts";
+
+  const skills = [
+    {
+      category: "Programming languages",
+      technologies: [
+        { name: "JavaScript", icon: javascript },
+        { name: "TypeScript", icon: typescript },
+        { name: "C#", icon: csharp },
+        { name: "C", icon: c },
+        { name: "C++", icon: cplusplus },
+        { name: "Kotlin", icon: kotlin },
+        { name: "Lua", icon: lua },
+        { name: "Java", icon: java },
+        { name: "Python", icon: python },
+        { name: "SQL", icon: sql },
+        { name: "Assembly", icon: assembly }
+      ]
+    },
+    {
+      category: "Libraries & frameworks",
+      technologies: [
+        { name: "React", icon: react },
+        { name: "Next.js", icon: nextjs },
+        { name: "Svelte/SvelteKit", icon: svelte },
+        { name: "Express.js", icon: express },
+        { name: "ElysiaJS", icon: elysia },
+        { name: "Dear ImGui", icon: imgui },
+        { name: "Jetpack Compose", icon: jetpackCompose },
+        { name: "Hono", icon: hono }
+      ]
+    },
+    {
+      category: "Cloud infrastructure",
+      technologies: [
+        { name: "Google Cloud", icon: googleCloud },
+        { name: "Microsoft Azure", icon: azure },
+        { name: "Cloudflare", icon: cloudflare },
+        { name: "Vercel", icon: vercel },
+        { name: "Pure VPS", icon: vps }
+      ]
+    },
+    {
+      category: "Databases & storage",
+      technologies: [
+        { name: "PostgreSQL", icon: postgresql },
+        { name: "SQLite", icon: sqlite },
+        { name: "Redis", icon: redis },
+        { name: "S3-compatible object storage", icon: objectStorage }
+      ]
+    }
+  ];
 </script>
 
 <SkyHero>
@@ -32,6 +111,35 @@
     >Work with me</a
   >.
 </p>
+
+<section aria-labelledby="skills-heading" class="mt-wk-8">
+  <h2 id="skills-heading" class="wk-h3">Skills & other</h2>
+  <dl class="mt-wk-5 grid max-w-wk-measure gap-wk-5">
+    {#each skills as skill (skill.category)}
+      <div>
+        <dt class="text-wk-ink wk-label">{skill.category}</dt>
+        <dd class="mt-wk-4">
+          <ul class="flex flex-wrap items-center gap-wk-5">
+            {#each skill.technologies as technology (technology.name)}
+              <li>
+                <span
+                  role="img"
+                  aria-label={technology.name}
+                  title={technology.name}
+                  class="block size-wk-6 shrink-0 text-wk-ink"
+                >
+                  <svg aria-hidden="true" class="size-full">
+                    <use href={`${technology.icon}#skill-icon`} width="100%" height="100%" />
+                  </svg>
+                </span>
+              </li>
+            {/each}
+          </ul>
+        </dd>
+      </div>
+    {/each}
+  </dl>
+</section>
 
 <section aria-labelledby="elsewhere-heading" class="mt-wk-8">
   <h2 id="elsewhere-heading" class="wk-h3">My presence elsewhere</h2>
