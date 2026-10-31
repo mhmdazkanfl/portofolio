@@ -46,7 +46,7 @@
       href: "https://pembinaantalenta.unila.ac.id/",
       category: "work",
       description:
-        "A talent assessment platform for University of Lampung students to explore their interests, potential, and career direction. I built and maintained the backend and deployment infrastructure during my UPA CCED internship, working with the frontend team.",
+        "Asesmen talenta mahasiswa is a talent assessment platform that helps University of Lampung students assess their interests and potential as they plan their careers. My team built it during my internship at UPA CCED. I built and maintained the backend and deployment infrastructure in collaboration with the frontend team.",
       thumbnail: {
         src: "/projects/talenta-mahasiswa/thumbnail.png",
         alt: "CCED homepage with a University of Lampung campus photo, a career introduction, and the Mulai Eksplorasi button.",
