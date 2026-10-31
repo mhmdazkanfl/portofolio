@@ -25,7 +25,7 @@
     {
       id: "pkd-freelance-2026",
       employer: "PT. Prima Kurnia Darma",
-      roles: "Frontend developer, mobile developer, and DevOps engineer",
+      roles: "Frontend developer, Android developer, and DevOps engineer",
       start: { iso: "2026-09", label: "September 2026" },
       end: null,
       engagement: "Freelance",
@@ -40,8 +40,8 @@
     },
     {
       id: "cced-internship-2025",
-      employer: "Academic Support Unit (UPA) Center for Career and Entrepreneurship Development University of Lampung",
-      roles: "Backend developer, DevOps engineer, and infrastructure engineer",
+      employer: "Academic Support Unit (UPA) Center for Career and Entrepreneurship Development Lampung University",
+      roles: "Backend developer, Frontend developer, DevOps engineer, Infrastructure engineer",
       start: { iso: "2025-09", label: "September 2025" },
       end: { iso: "2026-04", label: "April 2026" },
       engagement: "Internship",
@@ -49,10 +49,10 @@
       location: "Bandar Lampung, Indonesia",
       logo: cced,
       responsibilities: [
-        "Designed, built, and maintained services as sole backend owner for a talent assessment platform used by 10,000+ students.",
-        "Built and managed CI/CD pipelines independently for frontend and backend builds and deployments.",
-        "Collaborated with the frontend team to connect the app to backend APIs.",
-        "Managed VPS and production infrastructure, including deployments, security, reliability, and availability."
+        "Developed and maintained 28 REST API services for talent assessment platform used by 10,000+ students using TypeScript, and ElysiaJS.",
+        "Built and managed CI/CD pipelines for frontend and backend builds and deployments.",
+        "Collaborated with the frontend team to integrate the talent assessment website with backend APIs.",
+        "Managed VPS and production infrastructure using Dokploy and Docker, including deployments, security, reliability, and availability."
       ]
     },
     {
@@ -66,9 +66,9 @@
       location: "Jakarta, Indonesia",
       logo: primaKurniaDarma,
       responsibilities: [
-        "Designed and built the entire Nakersolution.id Android app independently for OHS inspections and testing, including its UI, local databases, and API integration.",
-        "Integrated the AI team's retrieval-augmented generation, or RAG, system to automate inspection conclusions and recommendations.",
-        "Collaborated directly with technical experts during field inspections and testing to adapt the app to their workflows."
+        "Developed and maintained Nakersolution.id Android app for OHS inspections and testing, including its UI, local databases, and API integration.",
+        "Integrated the AI team's retrieval-augmented generation (RAG) system to automate inspection conclusions and recommendations.",
+        "Collaborated directly with technical experts during field inspections and testing to adapt Nakersolution.id Android app to their workflows."
       ]
     }
   ];

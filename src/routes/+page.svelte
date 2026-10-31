@@ -15,7 +15,7 @@
   <a
     href={resolve("/education")}
     class="rounded-wk-sm text-wk-link underline underline-offset-4 wk-focus-ring wk-transition-colors hover:text-wk-link-hover"
-    >University of Lampung</a
+    >Lampung University</a
   >. I work across
   <span class="text-wk-ink">frontend, backend, Android, DevOps, and infrastructure engineer</span>. I care deeply about
   <span class="text-wk-ink">performance and code quality</span>. Outside of work, I like

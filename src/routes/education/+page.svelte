@@ -34,7 +34,7 @@
   }
 
   const education = {
-    university: "University of Lampung",
+    university: "Lampung University",
     location: "Bandar Lampung, Indonesia",
     degree: "Bachelor",
     major: "Informatics Engineering",
