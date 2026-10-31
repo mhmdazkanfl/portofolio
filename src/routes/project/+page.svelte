@@ -6,6 +6,28 @@
   import drizzleIcon from "#lib/assets/icons/technologies/drizzle.svg";
   import postgresqlIcon from "#lib/assets/icons/technologies/postgresql.svg";
   import redisIcon from "#lib/assets/icons/technologies/redis.svg";
+  import kotlinIcon from "#lib/assets/icons/technologies/kotlin.svg";
+  import tensorflowIcon from "#lib/assets/icons/technologies/tensorflow.svg";
+  import jetpackComposeIcon from "#lib/assets/icons/technologies/jetpack-compose.svg";
+  import googleCloudSqlIcon from "#lib/assets/icons/technologies/google-cloud-sql.svg";
+  import nextjsDarkIcon from "#lib/assets/icons/technologies/nextjs-dark.svg";
+  import elysiaDarkIcon from "#lib/assets/icons/technologies/elysia-dark.svg";
+
+  const technologyIcons = {
+    TypeScript: typescriptIcon,
+    "Next.js": { light: nextjsIcon, dark: nextjsDarkIcon },
+    React: reactIcon,
+    Elysia: { light: elysiaIcon, dark: elysiaDarkIcon },
+    "Drizzle ORM": drizzleIcon,
+    PostgreSQL: postgresqlIcon,
+    Redis: redisIcon,
+    Kotlin: kotlinIcon,
+    TensorFlow: tensorflowIcon,
+    "Jetpack Compose": jetpackComposeIcon,
+    "Google Cloud SQL": googleCloudSqlIcon
+  } satisfies Record<string, string | { light: string; dark: string }>;
+
+  type Technology = keyof typeof technologyIcons;
 
   type Project = {
     id: string;
@@ -14,7 +36,7 @@
     category: "personal" | "work";
     description: string;
     thumbnail: { src: string; alt: string; width: number; height: number };
-    stack: { languages: string[]; frameworks: string[]; storage: string[]; platforms: string[] };
+    stack: { languages: Technology[]; frameworks: Technology[]; storage: Technology[]; platforms: string[] };
   };
 
   const projects: Project[] = [
@@ -37,18 +59,29 @@
         storage: ["PostgreSQL", "Redis"],
         platforms: ["Web"]
       }
+    },
+    {
+      id: "mindcraft",
+      name: "Mindcraft",
+      href: "https://github.com/The-Petot/Mindcraft",
+      category: "personal",
+      description:
+        "Mindcraft is an Android study app that helps students test their understanding with AI-generated quizzes based on their own learning materials. My team built it for our Bangkit Academy 2024 Batch 2 capstone. I worked on the Android app as part of the mobile development team.",
+      thumbnail: {
+        src: "/projects/mindcraft/thumbnail.png",
+        alt: 'Mindcraft graphic reading "Notes in. Quiz out." with an Android quiz list and leaderboard.',
+        width: 3840,
+        height: 2160
+      },
+      stack: {
+        languages: ["Kotlin"],
+        frameworks: ["Jetpack Compose", "TensorFlow"],
+        storage: ["Google Cloud SQL"],
+        platforms: ["Android"]
+      }
     }
   ];
   const categories = ["personal", "work"] as const;
-  const technologyIcons: Record<string, string> = {
-    TypeScript: typescriptIcon,
-    "Next.js": nextjsIcon,
-    React: reactIcon,
-    Elysia: elysiaIcon,
-    "Drizzle ORM": drizzleIcon,
-    PostgreSQL: postgresqlIcon,
-    Redis: redisIcon
-  };
   let query = $state("");
   let category = $state<Project["category"] | null>(null);
   let searchInput: HTMLInputElement | undefined;
@@ -151,8 +184,21 @@
             {#each [...project.stack.languages, ...project.stack.frameworks, ...project.stack.storage] as technology (technology)}
               {@const icon = technologyIcons[technology]}
               <li class="inline-flex items-center gap-wk-2 rounded-wk-pill bg-wk-surface px-wk-3 py-wk-2 text-wk-ink">
-                {#if icon}
+                {#if typeof icon === "string"}
                   <img src={icon} alt="" aria-hidden="true" class="size-wk-icon shrink-0 object-contain" />
+                {:else}
+                  <img
+                    src={icon.light}
+                    alt=""
+                    aria-hidden="true"
+                    class="technology-logo-light size-wk-icon shrink-0 object-contain"
+                  />
+                  <img
+                    src={icon.dark}
+                    alt=""
+                    aria-hidden="true"
+                    class="technology-logo-dark hidden size-wk-icon shrink-0 object-contain"
+                  />
                 {/if}
                 {technology}
               </li>
@@ -183,6 +229,14 @@
 </div>
 
 <style>
+  :global([data-theme="dark"]) .technology-logo-light {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .technology-logo-dark {
+    display: block;
+  }
+
   .category-check {
     mask-image: url("../../lib/assets/icons/check.svg");
   }
