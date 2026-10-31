@@ -5,6 +5,7 @@
   import elysiaIcon from "#lib/assets/icons/technologies/elysia.svg";
   import drizzleIcon from "#lib/assets/icons/technologies/drizzle.svg";
   import postgresqlIcon from "#lib/assets/icons/technologies/postgresql.svg";
+  import sqliteIcon from "#lib/assets/icons/technologies/sqlite.svg";
   import redisIcon from "#lib/assets/icons/technologies/redis.svg";
   import kotlinIcon from "#lib/assets/icons/technologies/kotlin.svg";
   import tensorflowIcon from "#lib/assets/icons/technologies/tensorflow.svg";
@@ -19,6 +20,7 @@
     Elysia: elysiaIcon,
     "Drizzle ORM": drizzleIcon,
     PostgreSQL: postgresqlIcon,
+    SQLite: sqliteIcon,
     Redis: redisIcon,
     Kotlin: kotlinIcon,
     TensorFlow: tensorflowIcon,
@@ -34,11 +36,31 @@
     href: string;
     category: "personal" | "work";
     description: string;
-    thumbnail: { src: string; alt: string; width: number; height: number };
+    thumbnail?: { src: string; alt: string; width: number; height: number };
     stack: { languages: Technology[]; frameworks: Technology[]; storage: Technology[]; platforms: string[] };
   };
 
   const projects: Project[] = [
+    {
+      id: "nakersolution-id",
+      name: "Nakersolution.id",
+      href: "https://github.com/PT-Prima-Kurnia-Darma/nakersolution-id",
+      category: "work",
+      description:
+        "Nakersolution.id is an internal Android app for recording occupational health and safety inspection findings in the field. I built it during my internship at PT. Prima Kurnia Darma, working with technical experts on their field workflows. I designed and developed the app independently, including its interface, local database, and integration with the report-generation backend.",
+      thumbnail: {
+        src: "/projects/nakersolution-id/thumbnail.png",
+        alt: "Nakersolution graphic with the Prima Kurnia Darma logo and Android screens for inspection reports, inspection types, report history, and sign-in.",
+        width: 3840,
+        height: 2160
+      },
+      stack: {
+        languages: ["Kotlin"],
+        frameworks: ["Jetpack Compose"],
+        storage: ["SQLite"],
+        platforms: ["Android"]
+      }
+    },
     {
       id: "talenta-mahasiswa",
       name: "Asesmen talenta mahasiswa",
@@ -157,21 +179,28 @@
         aria-describedby={`project-${project.id}-new-tab`}
         class="group flex h-full min-w-0 flex-col overflow-hidden rounded-wk-md bg-wk-surface-soft text-wk-ink wk-focus-ring wk-transition-colors hover:bg-wk-surface-panel"
       >
-        <div class="relative aspect-video shrink-0">
-          <img
-            src={project.thumbnail.src}
-            alt={project.thumbnail.alt}
-            width={project.thumbnail.width}
-            height={project.thumbnail.height}
-            loading={index < 2 ? "eager" : "lazy"}
-            decoding="async"
-            class="absolute inset-0 block h-full w-full object-cover"
-          />
-          <p class="absolute top-wk-3 right-wk-3 rounded-wk-sm bg-wk-surface px-wk-3 py-wk-1 text-wk-ink wk-small">
-            {project.category === "personal" ? "Personal" : "Work"}
-          </p>
-        </div>
+        {#if project.thumbnail}
+          <div class="relative aspect-video shrink-0">
+            <img
+              src={project.thumbnail.src}
+              alt={project.thumbnail.alt}
+              width={project.thumbnail.width}
+              height={project.thumbnail.height}
+              loading={index < 2 ? "eager" : "lazy"}
+              decoding="async"
+              class="absolute inset-0 block h-full w-full object-cover"
+            />
+            <p class="absolute top-wk-3 right-wk-3 rounded-wk-sm bg-wk-surface px-wk-3 py-wk-1 text-wk-ink wk-small">
+              {project.category === "personal" ? "Personal" : "Work"}
+            </p>
+          </div>
+        {/if}
         <div class="flex flex-1 flex-col p-wk-5">
+          {#if !project.thumbnail}
+            <p class="mb-wk-4 self-start rounded-wk-sm bg-wk-surface px-wk-3 py-wk-1 text-wk-ink wk-small">
+              {project.category === "personal" ? "Personal" : "Work"}
+            </p>
+          {/if}
           <div class="mb-wk-4 flex flex-wrap items-baseline justify-between gap-wk-2">
             <h2 id={`project-${project.id}`} class="wk-h4">{project.name}</h2>
             <p class="text-wk-ink-muted wk-small group-hover:text-wk-ink">
