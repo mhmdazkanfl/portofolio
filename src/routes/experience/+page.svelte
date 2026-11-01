@@ -74,13 +74,6 @@
   ];
 </script>
 
-<svelte:head>
-  <meta
-    name="description"
-    content="My software development experience at PT. Prima Kurnia Darma and the Academic Support Unit (UPA) Center for Career and Entrepreneurship Development."
-  />
-</svelte:head>
-
 <h1 class="wk-h1 md:wk-display">Experience</h1>
 
 <ol class="mt-wk-7 grid list-none gap-wk-5">

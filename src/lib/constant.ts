@@ -6,17 +6,9 @@ import linkedinAvatar from "#lib/assets/avatars/linkedin.jpg?w=128&enhanced";
 import threadsAvatar from "#lib/assets/avatars/threads.jpg?w=128&enhanced";
 import linkedinBanner from "#lib/assets/banners/linkedin.jpg?w=640&enhanced";
 
-export const SITE_NAME = "mhmdazkanfl";
+export { SITE_NAME, NAV_ITEMS } from "#lib/seo.ts";
 
 export const EMAIL = "mhmdazkanfl@gmail.com";
-
-/** Main navigation, in order. The page transition reads this order to pick its direction. */
-export const NAV_ITEMS = [
-  { href: "/", label: "About me" },
-  { href: "/education", label: "Education" },
-  { href: "/experience", label: "Experience" },
-  { href: "/project", label: "Project" }
-] as const;
 
 export type Platform = "instagram" | "linkedin" | "facebook" | "github" | "threads";
 

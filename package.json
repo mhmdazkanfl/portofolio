@@ -13,7 +13,8 @@
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
     "snapshot": "bun scripts/snapshot/index.ts",
-    "fonts": "bun scripts/subset-fonts.ts"
+    "fonts": "bun scripts/subset-fonts.ts",
+    "verify:seo": "bun scripts/verify-seo.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

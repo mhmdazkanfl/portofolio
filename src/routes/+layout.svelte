@@ -10,8 +10,9 @@
   import { PageTransition, setPageTransition } from "#lib/context/page-transition.svelte.ts";
   import { Theme, setTheme } from "#lib/context/theme.svelte.ts";
   import { fade } from "svelte/transition";
-  import { NAV_ITEMS, SITE_NAME } from "#lib/constant.ts";
-  import { navIndex, settle } from "#lib/utils.ts";
+  import { PUBLIC_SITE_URL } from "$app/env/public";
+  import { metadataFor, SITE_NAME } from "#lib/seo.ts";
+  import { settle } from "#lib/utils.ts";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
@@ -25,7 +26,14 @@
     new PageTransition({ content: () => content, sidebar: () => sidebar, topBar: () => topBar })
   );
 
-  const pageLabel = $derived(NAV_ITEMS[navIndex(page.url.pathname)]?.label);
+  const metadata = $derived(
+    metadataFor({
+      pathname: page.url.pathname,
+      status: page.status,
+      failed: page.error !== null,
+      origin: PUBLIC_SITE_URL
+    })
+  );
 
   $effect(() => {
     document.documentElement.dataset.theme = theme.current;
@@ -33,7 +41,27 @@
 </script>
 
 <svelte:head>
-  <title>{pageLabel ? `${SITE_NAME} - ${pageLabel}` : SITE_NAME}</title>
+  <title>{metadata.title}</title>
+  <meta name="description" content={metadata.description} />
+  <meta name="robots" content={metadata.robots} />
+  {#if metadata.kind === "public"}
+    <link rel="canonical" href={metadata.canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={metadata.title} />
+    <meta property="og:description" content={metadata.description} />
+    <meta property="og:url" content={metadata.canonical} />
+    <meta property="og:image" content={metadata.image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="mhmdazkanfl site icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={metadata.title} />
+    <meta name="twitter:description" content={metadata.description} />
+    <meta name="twitter:image" content={metadata.image} />
+    <meta name="twitter:image:alt" content="mhmdazkanfl site icon" />
+  {/if}
 </svelte:head>
 
 <WeatherChart />
