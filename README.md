@@ -55,7 +55,7 @@ You can preview the production build with `bun run preview`.
 
 ## Cloudflare Workers
 
-The project uses `@sveltejs/adapter-cloudflare` with Workers Static Assets, not Cloudflare Pages. `wrangler.jsonc` defines the Worker name (`portofolio`), runtime compatibility, asset binding, logs, and traces. No account ID, custom domain, or remote resources are configured.
+The project uses `@sveltejs/adapter-cloudflare` with Workers Static Assets, not Cloudflare Pages. `wrangler.jsonc` defines the Worker name (`portofolio`), target account, custom domain (`mhmdazkanfl.qzz.io`), runtime compatibility, asset binding, logs, and traces.
 
 Use Bun to install dependencies and Node.js 22.18 or later to run the Cloudflare tooling:
 
@@ -81,6 +81,12 @@ bun run deploy:dry-run
 
 `bun run cf:types` generates `worker-configuration.d.ts` from the Wrangler configuration. That file and local runtime state are ignored by Git. The generated file is not included in the app's TypeScript project: Wrangler imports the built Worker entrypoint into it, which pulls compiled SvelteKit output into source checks. The adapter supplies its own Cloudflare module declarations. Keep local secrets in `.dev.vars` (also ignored); never commit them.
 
-When deployment is explicitly wanted, sign in using `bunx wrangler login`, confirm the target account and Worker name, then run `bun run deploy`. This command builds and publishes the Worker; it is not part of local setup or validation.
+When deployment is explicitly wanted, sign in using `bunx wrangler login`, confirm the target account and Worker name, then run:
+
+```sh
+PUBLIC_SITE_URL=https://mhmdazkanfl.qzz.io bun run deploy
+```
+
+This command builds and publishes the Worker and attaches the custom domain; it is not part of local setup or validation. Cloudflare manages the domain's DNS record and TLS certificate.
 
 Wrangler is used because the current `cf` CLI beta explicitly rejects SvelteKit projects. See the [SvelteKit Cloudflare adapter documentation](https://svelte.dev/docs/kit/adapter-cloudflare) and [Cloudflare SvelteKit guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/).
