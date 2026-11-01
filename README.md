@@ -51,6 +51,36 @@ To create a production version of your app:
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+You can preview the production build with `bun run preview`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Cloudflare Workers
+
+The project uses `@sveltejs/adapter-cloudflare` with Workers Static Assets, not Cloudflare Pages. `wrangler.jsonc` defines the Worker name (`portofolio`), runtime compatibility, asset binding, logs, and traces. No account ID, custom domain, or remote resources are configured.
+
+Use Bun to install dependencies and Node.js 22.18 or later to run the Cloudflare tooling:
+
+```sh
+bun install
+bun run cf:types
+bun run dev
+```
+
+Production builds require `PUBLIC_SITE_URL` in `.env` or the build environment, set to the intended public HTTPS origin. It is embedded at build time; setting it only as a deployed Worker variable is not sufficient. See [SEO configuration](docs/seo.md).
+
+The adapter emulates Cloudflare bindings during Vite development. To test the production build in the local Workers runtime:
+
+```sh
+bun run preview:worker
+```
+
+Validate build and Worker packaging without uploading or deploying anything:
+
+```sh
+bun run deploy:dry-run
+```
+
+`bun run cf:types` generates `worker-configuration.d.ts` from the Wrangler configuration. That file and local runtime state are ignored by Git. The generated file is not included in the app's TypeScript project: Wrangler imports the built Worker entrypoint into it, which pulls compiled SvelteKit output into source checks. The adapter supplies its own Cloudflare module declarations. Keep local secrets in `.dev.vars` (also ignored); never commit them.
+
+When deployment is explicitly wanted, sign in using `bunx wrangler login`, confirm the target account and Worker name, then run `bun run deploy`. This command builds and publishes the Worker; it is not part of local setup or validation.
+
+Wrangler is used because the current `cf` CLI beta explicitly rejects SvelteKit projects. See the [SvelteKit Cloudflare adapter documentation](https://svelte.dev/docs/kit/adapter-cloudflare) and [Cloudflare SvelteKit guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/).
