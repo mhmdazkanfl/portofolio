@@ -1,7 +1,6 @@
 <script lang="ts">
   import "../app.css";
   import { page } from "$app/state";
-  import favicon from "#lib/assets/favicon.svg";
   import SiteBrand from "#lib/components/SiteBrand.svelte";
   import SiteHeader from "#lib/components/SiteHeader.svelte";
   import SiteNav from "#lib/components/SiteNav.svelte";
@@ -35,7 +34,6 @@
 
 <svelte:head>
   <title>{pageLabel ? `${SITE_NAME} - ${pageLabel}` : SITE_NAME}</title>
-  <link rel="icon" href={favicon} />
 </svelte:head>
 
 <WeatherChart />
