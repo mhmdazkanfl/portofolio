@@ -259,6 +259,6 @@
   }
 
   .category-check {
-    mask-image: url("../../lib/assets/icons/check.svg");
+    mask-image: url("../../lib/assets/icons/ui/check.svg");
   }
 </style>
