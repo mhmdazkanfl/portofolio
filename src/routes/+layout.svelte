@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-  <title>{pageLabel ? `${pageLabel} · ${SITE_NAME}` : SITE_NAME}</title>
+  <title>{pageLabel ? `${SITE_NAME} - ${pageLabel}` : SITE_NAME}</title>
   <link rel="icon" href={favicon} />
 </svelte:head>
 
